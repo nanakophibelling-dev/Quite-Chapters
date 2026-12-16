@@ -1,8 +1,7 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Quiet Chapters — Stories That Stay With You</title>
   <script src="https://js.paystack.co/v1/inline.js"></script>
   <style>
@@ -184,7 +183,7 @@
       margin-bottom: 16px;
     }
   </style>
-</head>
+<link id="load-css-button.min.css" rel="stylesheet" type="text/css" href="https://paystack.com/public/css/button.min.css"></head>
 <body>
 
 <header>
@@ -200,24 +199,136 @@
 
 <main class="container">
   <!-- HOME VIEW -->
-  <section id="homeView">
+  <section id="homeView" class="">
     <div class="hero">
       <h1>Quiet Chapters</h1>
       <p>Short, gripping stories about choices, secrets, and second chances. Written in clear, simple language for readers everywhere.</p>
     </div>
-    <div class="grid" id="storiesGrid"></div>
+    <div class="grid" id="storiesGrid"><div class="card">
+        <div>
+          <div class="meta">
+            <span>Suspense • 8 min read</span>
+            <span class="badge badge-free">
+              Free
+            </span>
+          </div>
+          <h3>The Locked Safe</h3>
+          <p>When a retired watchmaker leaves behind a heavy iron safe with no key, his three children discover what he truly valued.</p>
+        </div>
+        <button class="btn-ghost" onclick="openStory('locked-safe')">
+          Read Story
+        </button>
+      </div><div class="card">
+        <div>
+          <div class="meta">
+            <span>Drama • 9 min read</span>
+            <span class="badge badge-free">
+              Free
+            </span>
+          </div>
+          <h3>Two Tickets One Seat</h3>
+          <p>A printing error assigns two strangers to the exact same overnight train seat—and changes both of their journeys.</p>
+        </div>
+        <button class="btn-ghost" onclick="openStory('two-tickets-one-seat')">
+          Read Story
+        </button>
+      </div><div class="card">
+        <div>
+          <div class="meta">
+            <span>Life Lesson • 8 min read</span>
+            <span class="badge badge-free">
+              Free
+            </span>
+          </div>
+          <h3>The Extra Key</h3>
+          <p>A young tenant moves into a modest apartment and finds a spare key taped under a kitchen drawer with an unexpected instruction.</p>
+        </div>
+        <button class="btn-ghost" onclick="openStory('the-extra-key')">
+          Read Story
+        </button>
+      </div><div class="card">
+        <div>
+          <div class="meta">
+            <span>Inspiration • 6 min read</span>
+            <span class="badge badge-free">
+              Free
+            </span>
+          </div>
+          <h3>The Lighthouse Keeper's Clock</h3>
+          <p>Every evening at seven, a coastal town sets its watches by a lighthouse clock that secretly runs five minutes fast.</p>
+        </div>
+        <button class="btn-ghost" onclick="openStory('lighthouse-clock')">
+          Read Story
+        </button>
+      </div><div class="card">
+        <div>
+          <div class="meta">
+            <span>Suspense • 7 min read</span>
+            <span class="badge badge-locked">
+              VIP Unlocked
+            </span>
+          </div>
+          <h3>The Glass Envelope</h3>
+          <p>An auction house clerk discovers a sealed glass case containing a letter addressed to whoever buys it—on one strict condition.</p>
+        </div>
+        <button class="btn-ghost" onclick="openStory('the-glass-envelope')">
+          Read Story
+        </button>
+      </div><div class="card">
+        <div>
+          <div class="meta">
+            <span>Story • 8 mins read</span>
+            <span class="badge badge-free">
+              Free
+            </span>
+          </div>
+          <h3>The Locked Safe</h3>
+          <p>A loyal night guard finds an unlocked safe in an empty office—and a test that reveals who can truly be trusted when nobody is watching.</p>
+        </div>
+        <button class="btn-ghost" onclick="openStory('story-1797424691260')">
+          Read Story
+        </button>
+      </div><div class="card">
+        <div>
+          <div class="meta">
+            <span>Drama • 9 min read</span>
+            <span class="badge badge-free">
+              Free
+            </span>
+          </div>
+          <h3>Two Tickets One Seat</h3>
+          <p>Two strangers claim the same last-minute flight seat, and a painful sacrifice teaches a businessman what real success looks like.</p>
+        </div>
+        <button class="btn-ghost" onclick="openStory('story-1797425694707')">
+          Read Story
+        </button>
+      </div><div class="card">
+        <div>
+          <div class="meta">
+            <span>Life lesson • 9 min read</span>
+            <span class="badge badge-free">
+              Free
+            </span>
+          </div>
+          <h3>The Extra Key</h3>
+          <p>A young man buys his first apartment and discovers the previous owner never really left—uncovering a lesson about loneliness, gratitude, and family.</p>
+        </div>
+        <button class="btn-ghost" onclick="openStory('story-1797425815326')">
+          Read Story
+        </button>
+      </div></div>
   </section>
 
   <!-- READER VIEW -->
   <section id="readerView" class="hidden">
-    <button class="btn-ghost btn-sm" style="margin-bottom:14px;" onclick="showHome()">&larr; Back to All Stories</button>
+    <button class="btn-ghost btn-sm" style="margin-bottom:14px;" onclick="showHome()">← Back to All Stories</button>
     <article class="reader-box">
       <div class="meta">
-        <span id="readerCategory"></span>
-        <span id="readerTime"></span>
+        <span id="readerCategory">Drama</span>
+        <span id="readerTime">9 min read</span>
       </div>
-      <h1 id="readerTitle" style="font-size:1.6rem; margin-bottom:18px;"></h1>
-      <div class="story-body" id="readerContent"></div>
+      <h1 id="readerTitle" style="font-size:1.6rem; margin-bottom:18px;">Two Tickets One Seat</h1>
+      <div class="story-body" id="readerContent"><p>The overnight express train was completely sold out when Maya boarded Car 4 with ticket 14B in her hand. Sitting in seat 14B was Dr. Carter, a tired surgeon staring out at the rain.</p><p>Maya checked her ticket twice and showed it to him. Dr. Carter pulled out his own boarding pass—also printed with Car 4, Seat 14B. The conductor apologized profusely, explaining that a system glitch had duplicated the seat and not a single empty berth remained on the train.</p><p>Rather than argue in the narrow aisle, they agreed to take turns sitting every two hours while the other stood in the dining car. During their first switch at midnight, they started talking over paper cups of tea.</p><p>Maya shared that she was traveling to the capital to decline a job offer because she doubted she was ready for the responsibility. Dr. Carter admitted he was traveling to the same city to retire early after losing confidence following a difficult operation.</p><p>By sunrise, each had given the other the honest encouragement they needed. Before stepping onto the platform, Dr. Carter cancelled his resignation call, and Maya walked straight toward her new office.</p></div>
     </article>
   </section>
 
@@ -240,29 +351,29 @@
       <details style="margin-bottom:18px; background:var(--bg); padding:12px; border-radius:10px; border:1px solid var(--border);">
         <summary style="cursor:pointer; font-weight:700; color:var(--gold);">Site, Owner PIN &amp; Paystack Settings</summary>
         <label>Owner PIN</label>
-        <input type="text" id="cfgPin" />
+        <input type="text" id="cfgPin">
         <label>Paystack Public Key (pk_live_... or pk_test_...)</label>
-        <input type="text" id="cfgPaystack" placeholder="Paste your Paystack public key here" />
+        <input type="text" id="cfgPaystack" placeholder="Paste your Paystack public key here">
         <label>VIP Unlock Price (in your Paystack currency, e.g., 20 for GHS 20 or 5 for USD 5)</label>
-        <input type="number" id="cfgPrice" />
+        <input type="number" id="cfgPrice">
         <label>Currency Code (e.g., GHS, NGN, USD)</label>
-        <input type="text" id="cfgCurrency" />
+        <input type="text" id="cfgCurrency">
         <button class="btn-gold btn-sm" style="margin-top:12px;" onclick="saveSiteSettings()">Save Settings</button>
       </details>
 
       <!-- ADD / EDIT FORM -->
       <h3 id="formHeading">Add New Story</h3>
-      <input type="hidden" id="editStoryId" />
+      <input type="hidden" id="editStoryId" value="">
       <label>Story Title</label>
-      <input type="text" id="storyTitle" placeholder="e.g., The Last Train Home" />
+      <input type="text" id="storyTitle" placeholder="e.g., The Last Train Home">
       <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;">
         <div>
           <label>Category</label>
-          <input type="text" id="storyCategory" placeholder="Suspense" />
+          <input type="text" id="storyCategory" placeholder="Suspense">
         </div>
         <div>
           <label>Read Time</label>
-          <input type="text" id="storyTime" placeholder="6 min read" />
+          <input type="text" id="storyTime" placeholder="6 min read">
         </div>
         <div>
           <label>Access Type</label>
@@ -273,7 +384,7 @@
         </div>
       </div>
       <label>Short Summary</label>
-      <input type="text" id="storySummary" placeholder="One or two sentences shown on the story card." />
+      <input type="text" id="storySummary" placeholder="One or two sentences shown on the story card.">
       <label>Full Story (separate paragraphs with a blank line)</label>
       <textarea id="storyBody" placeholder="Write or paste your full story here..."></textarea>
       <div style="display:flex; gap:8px; margin-top:12px;">
@@ -281,9 +392,89 @@
         <button class="btn-ghost" onclick="resetForm()">Clear Form</button>
       </div>
 
-      <hr style="border:0; border-top:1px solid var(--border); margin:24px 0;" />
+      <hr style="border:0; border-top:1px solid var(--border); margin:24px 0;">
       <h3>Manage Existing Stories</h3>
-      <div id="studioList"></div>
+      <div id="studioList"><div class="studio-item">
+        <div>
+          <strong>1. The Locked Safe</strong>
+          <span style="color:var(--muted); font-size:0.85rem;"> (Suspense • Free)</span>
+        </div>
+        <div class="studio-actions">
+          <button class="btn-ghost btn-sm" onclick="editStory('locked-safe')">Edit</button>
+          <button class="btn-ghost btn-sm" onclick="toggleLock('locked-safe')">Make VIP Locked</button>
+          <button class="btn-red btn-sm" onclick="deleteStory('locked-safe')">Delete</button>
+        </div>
+      </div><div class="studio-item">
+        <div>
+          <strong>2. Two Tickets One Seat</strong>
+          <span style="color:var(--muted); font-size:0.85rem;"> (Drama • Free)</span>
+        </div>
+        <div class="studio-actions">
+          <button class="btn-ghost btn-sm" onclick="editStory('two-tickets-one-seat')">Edit</button>
+          <button class="btn-ghost btn-sm" onclick="toggleLock('two-tickets-one-seat')">Make VIP Locked</button>
+          <button class="btn-red btn-sm" onclick="deleteStory('two-tickets-one-seat')">Delete</button>
+        </div>
+      </div><div class="studio-item">
+        <div>
+          <strong>3. The Extra Key</strong>
+          <span style="color:var(--muted); font-size:0.85rem;"> (Life Lesson • Free)</span>
+        </div>
+        <div class="studio-actions">
+          <button class="btn-ghost btn-sm" onclick="editStory('the-extra-key')">Edit</button>
+          <button class="btn-ghost btn-sm" onclick="toggleLock('the-extra-key')">Make VIP Locked</button>
+          <button class="btn-red btn-sm" onclick="deleteStory('the-extra-key')">Delete</button>
+        </div>
+      </div><div class="studio-item">
+        <div>
+          <strong>4. The Lighthouse Keeper's Clock</strong>
+          <span style="color:var(--muted); font-size:0.85rem;"> (Inspiration • Free)</span>
+        </div>
+        <div class="studio-actions">
+          <button class="btn-ghost btn-sm" onclick="editStory('lighthouse-clock')">Edit</button>
+          <button class="btn-ghost btn-sm" onclick="toggleLock('lighthouse-clock')">Make VIP Locked</button>
+          <button class="btn-red btn-sm" onclick="deleteStory('lighthouse-clock')">Delete</button>
+        </div>
+      </div><div class="studio-item">
+        <div>
+          <strong>5. The Glass Envelope</strong>
+          <span style="color:var(--muted); font-size:0.85rem;"> (Suspense • VIP Locked)</span>
+        </div>
+        <div class="studio-actions">
+          <button class="btn-ghost btn-sm" onclick="editStory('the-glass-envelope')">Edit</button>
+          <button class="btn-ghost btn-sm" onclick="toggleLock('the-glass-envelope')">Make Free</button>
+          <button class="btn-red btn-sm" onclick="deleteStory('the-glass-envelope')">Delete</button>
+        </div>
+      </div><div class="studio-item">
+        <div>
+          <strong>6. The Locked Safe</strong>
+          <span style="color:var(--muted); font-size:0.85rem;"> (Story • Free)</span>
+        </div>
+        <div class="studio-actions">
+          <button class="btn-ghost btn-sm" onclick="editStory('story-1797424691260')">Edit</button>
+          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1797424691260')">Make VIP Locked</button>
+          <button class="btn-red btn-sm" onclick="deleteStory('story-1797424691260')">Delete</button>
+        </div>
+      </div><div class="studio-item">
+        <div>
+          <strong>7. Two Tickets One Seat</strong>
+          <span style="color:var(--muted); font-size:0.85rem;"> (Drama • Free)</span>
+        </div>
+        <div class="studio-actions">
+          <button class="btn-ghost btn-sm" onclick="editStory('story-1797425694707')">Edit</button>
+          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1797425694707')">Make VIP Locked</button>
+          <button class="btn-red btn-sm" onclick="deleteStory('story-1797425694707')">Delete</button>
+        </div>
+      </div><div class="studio-item">
+        <div>
+          <strong>8. The Extra Key</strong>
+          <span style="color:var(--muted); font-size:0.85rem;"> (Life lesson • Free)</span>
+        </div>
+        <div class="studio-actions">
+          <button class="btn-ghost btn-sm" onclick="editStory('story-1797425815326')">Edit</button>
+          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1797425815326')">Make VIP Locked</button>
+          <button class="btn-red btn-sm" onclick="deleteStory('story-1797425815326')">Delete</button>
+        </div>
+      </div></div>
     </div>
   </section>
 </main>
@@ -293,7 +484,7 @@
   <div class="modal">
     <h2>Owner Access</h2>
     <p>Enter your Owner PIN to open Author Studio.</p>
-    <input type="password" id="pinInput" placeholder="Enter PIN" />
+    <input type="password" id="pinInput" placeholder="Enter PIN">
     <div style="display:flex; gap:8px; margin-top:14px;">
       <button class="btn-gold" onclick="verifyPin()">Unlock</button>
       <button class="btn-ghost" onclick="closeModal('pinModal')">Cancel</button>
@@ -307,7 +498,7 @@
     <h2>Unlock All VIP Stories</h2>
     <p id="vipDesc">Get instant access to all locked stories on Quiet Chapters.</p>
     <label>Your Email Address (for receipt)</label>
-    <input type="email" id="readerEmail" placeholder="you@example.com" />
+    <input type="email" id="readerEmail" placeholder="you@example.com">
     <div style="display:flex; gap:8px; margin-top:14px;">
       <button class="btn-gold" onclick="startPaystack()">Pay &amp; Unlock Now</button>
       <button class="btn-ghost" onclick="closeModal('vipModal')">Close</button>
@@ -368,6 +559,33 @@
       "locked": true,
       "summary": "An auction house clerk discovers a sealed glass case containing a letter addressed to whoever buys it—on one strict condition.",
       "body": "At the back of an estate auction, Lot 88 drew almost no attention: a small, sealed glass case holding a yellowed envelope. Through the clear glass, bidders could read a single line written in neat black ink: 'Open only if you are willing to give away half of what you find inside.'\n\nMost buyers laughed and moved on, assuming it was a prank. Only Nadia, a schoolteacher saving to repair her community library's roof, placed a modest bid and won the case.\n\nThat evening, she broke the thin glass seal and unfolded the letter. Inside was a certified bank draft for a generous sum, along with instructions naming a children's hospital in the next town as the beneficiary of the second half.\n\nTrue to her word, Nadia delivered half the funds the very next morning. When the hospital director opened the envelope, he smiled—the donor had left a second note promising to double the gift if the buyer actually kept their promise."
+    },
+    {
+      "id": "story-1797424691260",
+      "title": "The Locked Safe",
+      "category": "Story",
+      "readTime": "8 mins read",
+      "locked": false,
+      "summary": "A loyal night guard finds an unlocked safe in an empty office—and a test that reveals who can truly be trusted when nobody is watching.",
+      "body": "Marcus had worked the night shift at Sterling Tech for six years. It was quiet, lonely work. While the rest of the city slept, he walked the empty hallways, checked the fire exits, and signed the logbook every hour on the hour. Most of the daytime executives barely knew his name, and none of them ever looked him in the eye when they passed him in the lobby.\nAt 2:15 AM on a rainy Tuesday, Marcus was making his usual round on the twelfth floor when he noticed something unusual. The heavy oak door to the director's office was slightly open, and a thin strip of light spilled onto the carpet.\nMarcus pushed the door open slowly, his flashlight raised. The room was empty, except for the sound of rain hitting the glass windows. Behind the director's desk, the steel wall safe stood wide open. There were no stacks of cash or gold inside—just a single white envelope resting on the bottom shelf, with 'Marcus' written across the front in neat black ink.\nHis heart beat faster as he picked it up. Inside was a heavy silver key and a folded piece of paper with one short sentence: 'The man who walks out the front door at 3:00 AM is not who he says he is.'\nMarcus froze. He looked up at the live security monitor mounted on the wall across the room. On camera four, a man wearing Marcus's exact dark blue uniform, cap pulled low, was walking calmly down the main lobby toward the front doors, carrying a thick black leather briefcase.\nFor a split second, Marcus thought about calling the police and waiting safely upstairs. Nobody paid him enough to risk his life for a company that treated him like furniture. Then he remembered his father's words: 'Your character is not what you do when people applaud you. It is what you do in the dark when nobody will ever know.'\nInstead of chasing the man into the open lobby, Marcus ran down the emergency stairwell to the basement parking garage. He reached the director's private exit gate just as the man in the stolen uniform stepped out into the alley toward a waiting black sedan.\nMarcus used the silver key from the envelope to lock the outer iron gate from the inside, trapping the car in the narrow lane. He stepped into the headlights, blew his emergency whistle, and aimed his high-beam flashlight straight at the driver's window.\nTrapped and panicked, the man in the stolen uniform threw the black briefcase onto the wet concrete and climbed over the side wall into the night. Ten minutes later, police cars filled the alley, followed closely by Mr. Sterling, the company director.\nWhen Mr. Sterling opened the briefcase, he didn't look surprised. Inside were drives containing five years of secret company research—and a forged passport belonging to Sterling's own chief assistant, who had planned to frame Marcus on the security cameras before flying out of the country at dawn.\nMr. Sterling turned to Marcus, soaking wet in the rain. 'I left that envelope in the safe tonight because I knew my assistant was going to strike, and I needed to know if I had at least one honest person left in this building,' Sterling said quietly. 'You didn't just save my company tonight, Marcus. You proved what a man's word is worth.'\nThe following Monday, Marcus did not return to the night shift. He walked through the front doors in a tailored suit as Sterling Tech's new Head of Corporate Security—proving that quiet integrity, practiced when no one is looking, eventually speaks louder than any title."
+    },
+    {
+      "id": "story-1797425694707",
+      "title": "Two Tickets One Seat",
+      "category": "Drama",
+      "readTime": "9 min read",
+      "locked": false,
+      "summary": "Two strangers claim the same last-minute flight seat, and a painful sacrifice teaches a businessman what real success looks like.",
+      "body": "The last flight out before the winter storm had one empty seat left. Daniel arrived at Gate 12 breathless, his coat damp from running across the terminal, clutching a confirmed boarding pass. Sitting in seat 14A was a quiet woman in a worn grey coat, holding a paper pass with the exact same seat number printed across the top.\nThe flight attendant scanned both passes, stared at her monitor, and sighed. 'I am so sorry. A computer glitch double-booked 14A, and the cabin is completely full. One of you will have to take the first flight tomorrow morning.'\nDaniel felt his chest tighten. After three years of working sixteen-hour days, borrowing money from family, and risking everything he owned, he finally had a 9:00 AM meeting in the capital to sign a contract that would save his small logistics company from bankruptcy. If he missed that meeting, thirty employees would lose their jobs by Friday.\n'I paid for this ticket two weeks ago,' Daniel said firmly, trying to keep his voice steady. 'I cannot wait until tomorrow. My entire company depends on me being in that room at nine.'\nThe woman in the grey coat didn't argue. She just stared down at a faded yellow hospital folder resting in her lap, her fingers trembling slightly against the paper. 'My eight-year-old son goes into heart surgery at sunrise,' she whispered, barely loud enough to be heard over the cabin noise. 'The hospital needs me to sign the consent forms in person before they can take him into the operating room.'\nSilence fell over the row. Other passengers turned away, uncomfortable. Daniel looked at his watch, then at his leather briefcase, and finally at the quiet fear in the woman's eyes. He realized that if his business failed, he could rebuild it in five years—but a mother cannot rebuild a lost child.\nSwallowing hard, Daniel unbuckled his bag, handed his boarding pass to the attendant, and stepped off the plane.\nTwenty minutes later, sitting alone in the cold terminal watching snow fall outside the glass, Daniel felt the weight of failure crush down on him. Then he looked up—and saw the woman in the grey coat walking hurriedly past the window outside the terminal, talking rapidly into her phone.\nShock and anger flared inside him. He grabbed his bag and pushed through the sliding glass doors into the freezing wind to confront her. 'You lied to me,' Daniel said, his voice shaking. 'You didn't even get on the plane!'\nThe woman turned, startled, tears streaming down her cheeks. Before she could speak, a uniformed medical courier rushed up beside her. She pressed the yellow folder and a thick envelope of cash into the courier's hands. 'Take the private medical chopper from the east airfield straight to St. Jude's Hospital,' she pleaded. 'Tell Dr. Mensah the donor match papers are signed!'\nShe turned back to Daniel, wiping her face with her sleeve. 'Right after you stepped off the plane, the airline announced they were offering a $1,500 emergency voucher to anyone who gave up their seat,' she explained softly. 'The commercial flight was delayed on the runway because of the ice—it wouldn't have landed until after sunrise. Giving up that seat gave me enough cash to pay for an emergency medical courier who will reach my son two hours before the plane even takes off. You didn't just give me a seat, sir. You saved my boy's life.'\nDaniel stood speechless in the snow as the courier van sped away. That morning, he missed his 9:00 AM meeting. When he finally landed at noon and walked into the client's office expecting the door to be closed, the company's founder was waiting in the lobby—holding the morning newspaper with a front-page story about a stranded businessman whose kindness helped save a child's life.\n'I don't need to read your proposal, Daniel,' the founder said, extending his hand. 'Any man who puts a stranger's life ahead of his own profit is the exact partner I want running my business."
+    },
+    {
+      "id": "story-1797425815326",
+      "title": "The Extra Key",
+      "category": "Life lesson",
+      "readTime": "9 min read",
+      "locked": false,
+      "summary": "A young man buys his first apartment and discovers the previous owner never really left—uncovering a lesson about loneliness, gratitude, and family.",
+      "body": "At twenty-six, Leo finally had a place to call his own. After years of sharing cramped rooms and working double shifts, he bought a small, sunlit apartment on the third floor of an old brick building. The seller's lawyer handed him two brass keys and told him the previous owner, an elderly retired teacher, had moved out the week before.\nDuring his first two weeks, Leo was too busy unpacking boxes to notice much. Still, small things began to puzzle him. A coffee mug he left unwashed in the sink before rushing to work would be clean and drying neatly on the rack when he returned at night. A novel he left open on the coffee table would have a folded paper bookmark slipped gently between the pages. Even the small fern on the windowsill looked greener than the day he moved in.\nAt first, Leo thought he was simply exhausted and forgetting his own habits. To be sure, he propped his phone against a stack of books on the kitchen counter one morning, hit record, and left for the office.\nThat evening, Leo sat on the edge of his bed and watched the video. At exactly 12:00 PM, the front door unlocked with a soft click. An elderly man in a neat cardigan stepped inside. He didn't touch Leo's wallet on the table or open a single drawer. Instead, he walked slowly to the window, watered the green fern with a small cup, washed the single coffee mug in the sink, and then sat quietly on the edge of the sofa—looking around the empty living room with silent tears rolling down his cheeks before locking the door behind him.\nLeo's throat tightened as he watched the screen. The next afternoon, he took half a day off from work. He brewed a fresh pot of tea, set two warm cups on the kitchen table, and waited.\nAt noon sharp, the key turned in the lock. The old man stepped inside and froze when he saw Leo sitting at the table. Shame and panic crossed his weathered face, and he immediately reached into his pocket to pull out the brass key. 'I am so sorry, young man,' the old man stammered, his voice trembling. 'I didn't take anything, I promise. I will leave right now.'\n'Please don't go, sir,' Leo said softly, pulling out the chair across from him. 'Your tea is getting cold.'\nHesitantly, the old man sat down. Over the next hour, the whole story came out. His name was Arthur, and he had lived in that apartment for forty-two years with his wife, Clara. Every day at noon, they had shared tea by that exact window. When Clara fell sick two years earlier, Arthur sold the apartment—the only thing of value he owned—to pay for her hospital care, moving into a small single room across town after she passed away. He had kept one spare key not to steal, but because walking into that room at noon was the only place where he didn't feel completely invisible in the world.\nLeo looked at the empty chairs around his table—and remembered how quiet his own apartment had felt since he moved in, miles away from his own family.\nWhen Arthur stood up to hand back the brass key, Leo gently closed the old man's fingers around it. 'Keep it, Mr. Arthur,' Leo said with a warm smile. 'The plant still needs someone who knows how to care for it. And I'm tired of eating Sunday lunch alone—so if you're free this Sunday at one, bring your stories, and I'll cook.'\nFrom that week on, the apartment was never empty again. Leo gained the grandfather he never had, Arthur found a reason to wake up every morning, and both men learned that a home isn't built out of bricks and keys—it is built out of the people we choose not to leave behind."
     }
   ]
 }
@@ -655,5 +873,6 @@
 
   renderStories();
 </script>
-</body>
-</html>
+
+
+<iframe frameborder="0" allowtransparency="true" id="pAA7F" name="paystack-checkout-background-pAA7F" style="z-index: 999999999999999; background: rgba(0, 0, 0, 0.75); border: 0px transparent; overflow: hidden; margin: 0px; padding: 0px; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; position: fixed; left: 0px; top: 0px; width: 100%; height: 100%; transition: opacity 0.3s; visibility: hidden; display: none;"></iframe><iframe frameborder="0" allowtransparency="true" allowpaymentrequest="true" id="eouZf" name="paystack-checkout-eouZf" src="https://checkout.paystack.com/popup" style="z-index: 999999999999999; background: none; border: 0px transparent; overflow: hidden; margin: 0px; padding: 0px; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; position: fixed; left: 0px; top: 0px; width: 100%; height: 100%; visibility: hidden; display: none;"></iframe></body></html>
