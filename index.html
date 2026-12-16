@@ -183,7 +183,7 @@
       margin-bottom: 16px;
     }
   </style>
-<link id="load-css-button.min.css" rel="stylesheet" type="text/css" href="https://paystack.com/public/css/button.min.css"></head>
+<link id="load-css-button.min.css" rel="stylesheet" type="text/css" href="https://paystack.com/public/css/button.min.css"><link id="load-css-button.min.css" rel="stylesheet" type="text/css" href="https://paystack.com/public/css/button.min.css"></head>
 <body>
 
 <header>
@@ -205,76 +205,6 @@
       <p>Short, gripping stories about choices, secrets, and second chances. Written in clear, simple language for readers everywhere.</p>
     </div>
     <div class="grid" id="storiesGrid"><div class="card">
-        <div>
-          <div class="meta">
-            <span>Suspense • 8 min read</span>
-            <span class="badge badge-free">
-              Free
-            </span>
-          </div>
-          <h3>The Locked Safe</h3>
-          <p>When a retired watchmaker leaves behind a heavy iron safe with no key, his three children discover what he truly valued.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('locked-safe')">
-          Read Story
-        </button>
-      </div><div class="card">
-        <div>
-          <div class="meta">
-            <span>Drama • 9 min read</span>
-            <span class="badge badge-free">
-              Free
-            </span>
-          </div>
-          <h3>Two Tickets One Seat</h3>
-          <p>A printing error assigns two strangers to the exact same overnight train seat—and changes both of their journeys.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('two-tickets-one-seat')">
-          Read Story
-        </button>
-      </div><div class="card">
-        <div>
-          <div class="meta">
-            <span>Life Lesson • 8 min read</span>
-            <span class="badge badge-free">
-              Free
-            </span>
-          </div>
-          <h3>The Extra Key</h3>
-          <p>A young tenant moves into a modest apartment and finds a spare key taped under a kitchen drawer with an unexpected instruction.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('the-extra-key')">
-          Read Story
-        </button>
-      </div><div class="card">
-        <div>
-          <div class="meta">
-            <span>Inspiration • 6 min read</span>
-            <span class="badge badge-free">
-              Free
-            </span>
-          </div>
-          <h3>The Lighthouse Keeper's Clock</h3>
-          <p>Every evening at seven, a coastal town sets its watches by a lighthouse clock that secretly runs five minutes fast.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('lighthouse-clock')">
-          Read Story
-        </button>
-      </div><div class="card">
-        <div>
-          <div class="meta">
-            <span>Suspense • 7 min read</span>
-            <span class="badge badge-locked">
-              VIP Unlocked
-            </span>
-          </div>
-          <h3>The Glass Envelope</h3>
-          <p>An auction house clerk discovers a sealed glass case containing a letter addressed to whoever buys it—on one strict condition.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('the-glass-envelope')">
-          Read Story
-        </button>
-      </div><div class="card">
         <div>
           <div class="meta">
             <span>Story • 8 mins read</span>
@@ -397,56 +327,6 @@
       <div id="studioList"><div class="studio-item">
         <div>
           <strong>1. The Locked Safe</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Suspense • Free)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('locked-safe')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('locked-safe')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('locked-safe')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>2. Two Tickets One Seat</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Drama • Free)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('two-tickets-one-seat')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('two-tickets-one-seat')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('two-tickets-one-seat')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>3. The Extra Key</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Life Lesson • Free)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('the-extra-key')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('the-extra-key')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('the-extra-key')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>4. The Lighthouse Keeper's Clock</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Inspiration • Free)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('lighthouse-clock')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('lighthouse-clock')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('lighthouse-clock')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>5. The Glass Envelope</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Suspense • VIP Locked)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('the-glass-envelope')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('the-glass-envelope')">Make Free</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('the-glass-envelope')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>6. The Locked Safe</strong>
           <span style="color:var(--muted); font-size:0.85rem;"> (Story • Free)</span>
         </div>
         <div class="studio-actions">
@@ -456,7 +336,7 @@
         </div>
       </div><div class="studio-item">
         <div>
-          <strong>7. Two Tickets One Seat</strong>
+          <strong>2. Two Tickets One Seat</strong>
           <span style="color:var(--muted); font-size:0.85rem;"> (Drama • Free)</span>
         </div>
         <div class="studio-actions">
@@ -466,7 +346,7 @@
         </div>
       </div><div class="studio-item">
         <div>
-          <strong>8. The Extra Key</strong>
+          <strong>3. The Extra Key</strong>
           <span style="color:var(--muted); font-size:0.85rem;"> (Life lesson • Free)</span>
         </div>
         <div class="studio-actions">
@@ -515,51 +395,6 @@
     "currency": "GHS"
   },
   "stories": [
-    {
-      "id": "locked-safe",
-      "title": "The Locked Safe",
-      "category": "Suspense",
-      "readTime": "8 min read",
-      "locked": false,
-      "summary": "When a retired watchmaker leaves behind a heavy iron safe with no key, his three children discover what he truly valued.",
-      "body": "For forty years, Arthur kept a heavy iron safe bolted to the floor behind his watch repair bench. None of his three children had ever seen it opened.\n\nWhen Arthur passed away peacefully in his sleep, his lawyer gathered Daniel, Clara, and Julian in the quiet shop. On the workbench sat a small brass envelope with a single note: 'The combination is the day I became richest.'\n\nDaniel, a successful banker, tried the date Arthur bought the building. Nothing happened. Clara, an architect, tried the date Arthur won a prestigious craftsmanship award. The heavy dial refused to turn.\n\nJulian, the youngest, sat quietly looking at the framed photographs on the wall. He noticed three dates written in faint pencil on the back of three faded hospital bracelets—the birthdays of Arthur's three children.\n\nJulian entered the day and month of their births in order. With a soft metallic click, the heavy door swung open. Inside there was no gold, no cash, and no property deeds—only three neatly tied bundles of letters Arthur had written to each of them every year since they were born, recording every proud moment they thought he had missed."
-    },
-    {
-      "id": "two-tickets-one-seat",
-      "title": "Two Tickets One Seat",
-      "category": "Drama",
-      "readTime": "9 min read",
-      "locked": false,
-      "summary": "A printing error assigns two strangers to the exact same overnight train seat—and changes both of their journeys.",
-      "body": "The overnight express train was completely sold out when Maya boarded Car 4 with ticket 14B in her hand. Sitting in seat 14B was Dr. Carter, a tired surgeon staring out at the rain.\n\nMaya checked her ticket twice and showed it to him. Dr. Carter pulled out his own boarding pass—also printed with Car 4, Seat 14B. The conductor apologized profusely, explaining that a system glitch had duplicated the seat and not a single empty berth remained on the train.\n\nRather than argue in the narrow aisle, they agreed to take turns sitting every two hours while the other stood in the dining car. During their first switch at midnight, they started talking over paper cups of tea.\n\nMaya shared that she was traveling to the capital to decline a job offer because she doubted she was ready for the responsibility. Dr. Carter admitted he was traveling to the same city to retire early after losing confidence following a difficult operation.\n\nBy sunrise, each had given the other the honest encouragement they needed. Before stepping onto the platform, Dr. Carter cancelled his resignation call, and Maya walked straight toward her new office."
-    },
-    {
-      "id": "the-extra-key",
-      "title": "The Extra Key",
-      "category": "Life Lesson",
-      "readTime": "8 min read",
-      "locked": false,
-      "summary": "A young tenant moves into a modest apartment and finds a spare key taped under a kitchen drawer with an unexpected instruction.",
-      "body": "On his first evening in a small corner apartment, Lucas pulled open the bottom kitchen drawer and felt something taped underneath. It was a silver key attached to a card reading: 'For the neighbor across the hall whenever you are away.'\n\nLucas knocked on Door 4B and met Eleanor, an elderly retired librarian who lived alone with a potted lemon tree by her window. When Lucas showed her the key, she smiled warmly and explained that the previous tenant had left it with her for emergencies.\n\nOver the following months, a quiet friendship formed. Whenever Lucas worked late shifts, Eleanor watered his plants and left warm soup outside his door. Whenever heavy rain flooded the street, Lucas carried her groceries up the stairs.\n\nOne winter morning, Lucas noticed Eleanor's morning newspaper still lying untouched outside Door 4B at noon. Remembering the spare key she had once entrusted to him in return, he unlocked her door and found she had slipped in the hallway and could not reach her phone.\n\nHelp arrived within minutes. Later that week, Eleanor told Lucas that the best security in any building is never the lock on the door, but the kindness of the person holding the spare key."
-    },
-    {
-      "id": "lighthouse-clock",
-      "title": "The Lighthouse Keeper's Clock",
-      "category": "Inspiration",
-      "readTime": "6 min read",
-      "locked": false,
-      "summary": "Every evening at seven, a coastal town sets its watches by a lighthouse clock that secretly runs five minutes fast.",
-      "body": "In the harbor town of Greyhaven, everyone trusted the great brass clock above the lighthouse gate. Shopkeepers closed their doors by it, ferries blew their horns by it, and fishermen checked their pocket watches against it.\n\nWhen young Hannah became the assistant keeper, she checked the lighthouse clock against the official radio signal and gasped. The famous clock was five minutes fast.\n\nShe hurried to tell Thomas, the senior keeper, ready to climb the ladder and set the hands back. Thomas gently stopped her and pointed toward the harbor.\n\n'Look at the ferry dock,' Thomas said. 'Because our clock runs five minutes ahead, nobody in this town ever misses the last boat home, no worker arrives late to the pier, and no ship leaves a passenger behind.'\n\nHannah smiled and left the hands right where they were. Sometimes, a small step ahead makes all the difference."
-    },
-    {
-      "id": "the-glass-envelope",
-      "title": "The Glass Envelope",
-      "category": "Suspense",
-      "readTime": "7 min read",
-      "locked": true,
-      "summary": "An auction house clerk discovers a sealed glass case containing a letter addressed to whoever buys it—on one strict condition.",
-      "body": "At the back of an estate auction, Lot 88 drew almost no attention: a small, sealed glass case holding a yellowed envelope. Through the clear glass, bidders could read a single line written in neat black ink: 'Open only if you are willing to give away half of what you find inside.'\n\nMost buyers laughed and moved on, assuming it was a prank. Only Nadia, a schoolteacher saving to repair her community library's roof, placed a modest bid and won the case.\n\nThat evening, she broke the thin glass seal and unfolded the letter. Inside was a certified bank draft for a generous sum, along with instructions naming a children's hospital in the next town as the beneficiary of the second half.\n\nTrue to her word, Nadia delivered half the funds the very next morning. When the hospital director opened the envelope, he smiled—the donor had left a second note promising to double the gift if the buyer actually kept their promise."
-    },
     {
       "id": "story-1797424691260",
       "title": "The Locked Safe",
@@ -875,4 +710,4 @@
 </script>
 
 
-<iframe frameborder="0" allowtransparency="true" id="pAA7F" name="paystack-checkout-background-pAA7F" style="z-index: 999999999999999; background: rgba(0, 0, 0, 0.75); border: 0px transparent; overflow: hidden; margin: 0px; padding: 0px; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; position: fixed; left: 0px; top: 0px; width: 100%; height: 100%; transition: opacity 0.3s; visibility: hidden; display: none;"></iframe><iframe frameborder="0" allowtransparency="true" allowpaymentrequest="true" id="eouZf" name="paystack-checkout-eouZf" src="https://checkout.paystack.com/popup" style="z-index: 999999999999999; background: none; border: 0px transparent; overflow: hidden; margin: 0px; padding: 0px; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; position: fixed; left: 0px; top: 0px; width: 100%; height: 100%; visibility: hidden; display: none;"></iframe></body></html>
+<iframe frameborder="0" allowtransparency="true" id="pAA7F" name="paystack-checkout-background-pAA7F" style="z-index: 999999999999999; background: rgba(0, 0, 0, 0.75); border: 0px transparent; overflow: hidden; margin: 0px; padding: 0px; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; position: fixed; left: 0px; top: 0px; width: 100%; height: 100%; transition: opacity 0.3s; visibility: hidden; display: none;"></iframe><iframe frameborder="0" allowtransparency="true" allowpaymentrequest="true" id="eouZf" name="paystack-checkout-eouZf" src="https://checkout.paystack.com/popup" style="z-index: 999999999999999; background: none; border: 0px transparent; overflow: hidden; margin: 0px; padding: 0px; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; position: fixed; left: 0px; top: 0px; width: 100%; height: 100%; visibility: hidden; display: none;"></iframe><iframe frameborder="0" allowtransparency="true" id="eNXsI" name="paystack-checkout-background-eNXsI" style="z-index: 999999999999999; background: rgba(0, 0, 0, 0.75); border: 0px transparent; overflow: hidden; margin: 0px; padding: 0px; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; position: fixed; left: 0px; top: 0px; width: 100%; height: 100%; transition: opacity 0.3s; visibility: hidden; display: none;"></iframe><iframe frameborder="0" allowtransparency="true" allowpaymentrequest="true" id="W69P6" name="paystack-checkout-W69P6" src="https://checkout.paystack.com/popup" style="z-index: 999999999999999; background: none; border: 0px transparent; overflow: hidden; margin: 0px; padding: 0px; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; position: fixed; left: 0px; top: 0px; width: 100%; height: 100%; visibility: hidden; display: none;"></iframe></body></html>
