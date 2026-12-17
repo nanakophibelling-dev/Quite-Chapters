@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en"><head>
+<html lang="en">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Quiet Chapters — Stories That Stay With You</title>
@@ -171,6 +172,16 @@
       line-height: 1.78;
       color: #e5e7eb;
     }
+    .reader-footer {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
     .hidden { display: none !important; }
 
     /* Modal */
@@ -237,6 +248,7 @@
     <div class="brand" onclick="showHome()">Quiet <span>Chapters</span></div>
     <div class="nav-actions">
       <button class="btn-ghost btn-sm" onclick="showHome()">Stories</button>
+      <button class="btn-ghost btn-sm" onclick="openTipModal()">Support</button>
       <button class="btn-gold btn-sm" onclick="openVipModal()">VIP Access</button>
       <button class="btn-ghost btn-sm" id="ownerBtn" onclick="handleOwnerClick()">Owner</button>
     </div>
@@ -245,153 +257,13 @@
 
 <main class="container">
   <!-- HOME VIEW -->
-  <section id="homeView" class="">
+  <section id="homeView">
     <div class="hero">
       <h1>Quiet Chapters</h1>
       <p>Historical stories of power, quiet leverage, human nature, and lasting lessons—crafted for unhurried reading.</p>
     </div>
-    <div class="filter-bar" id="genreFilterBar"><button class="filter-btn active">All</button><button class="filter-btn">Power</button><button class="filter-btn">Psychology</button><button class="filter-btn">Money</button><button class="filter-btn">Drama</button><button class="filter-btn">Funny</button><button class="filter-btn">Romance</button><button class="filter-btn">Story</button><button class="filter-btn">Life lesson</button></div>
-    <div class="grid" id="storiesGrid"><div class="card">
-        <div>
-          <div class="meta">
-            <span>Story • 8 mins read</span>
-            <span class="badge badge-free">
-              Free
-            </span>
-          </div>
-          <h3>The Locked Safe</h3>
-          <p>A loyal night guard finds an unlocked safe in an empty office—and a test that reveals who can truly be trusted when nobody is watching.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('story-1797424691260')">
-          Read Story
-        </button>
-      </div><div class="card">
-        <div>
-          <div class="meta">
-            <span>Drama • 9 min read</span>
-            <span class="badge badge-free">
-              Free
-            </span>
-          </div>
-          <h3>Two Tickets One Seat</h3>
-          <p>Two strangers claim the same last-minute flight seat, and a painful sacrifice teaches a businessman what real success looks like.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('story-1797425694707')">
-          Read Story
-        </button>
-      </div><div class="card">
-        <div>
-          <div class="meta">
-            <span>Life lesson • 9 min read</span>
-            <span class="badge badge-free">
-              Free
-            </span>
-          </div>
-          <h3>The Extra Key</h3>
-          <p>A young man buys his first apartment and discovers the previous owner never really left—uncovering a lesson about loneliness, gratitude, and family.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('story-1797425815326')">
-          Read Story
-        </button>
-      </div><div class="card">
-        <div>
-          <div class="meta">
-            <span>Power • 20min read</span>
-            <span class="badge badge-free">
-              Free
-            </span>
-          </div>
-          <h3>No Name on the Letterhead</h3>
-          <p>Nobody in Vienna called Julian Vance a kingmaker until the third year an imperial minister wept in his chamber above a bakery in 1742. In an era where loud lords buy proclamations and lose estates overnight, Julian plays a colder game—trading silence, leverage, and quiet arithmetic behind closed doors.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('story-1797497690937')">
-          Read Story
-        </button>
-      </div><div class="card">
-        <div>
-          <div class="meta">
-            <span>Psychology • 10mis read</span>
-            <span class="badge badge-free">
-              Free
-            </span>
-          </div>
-          <h3>The Clockmaker's Silence</h3>
-          <p>In 1789 Paris, a royal clockmaker realizes the aristocrats aren't buying his watches to tell time—they're buying them to watch each other sweat. A quiet, unsettling study in perception, insecurity, and the strange power of a room that refuses to speak first.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('story-1797501879954')">
-          Read Story
-        </button>
-      </div><div class="card">
-        <div>
-          <div class="meta">
-            <span>MONEY • 8mins read</span>
-            <span class="badge badge-free">
-              Free
-            </span>
-          </div>
-          <h3>The Price of a Quiet Ledger</h3>
-          <p>In 1637 Amsterdam, a quiet ledger clerk watches the richest merchants in Europe lose their fortunes chasing tulip bulbs—and makes a fortune doing the only thing nobody else will do. A sharp, timeless story about greed, liquidity, and the real price of panic.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('story-1797502234610')">
-          Read Story
-        </button>
-      </div><div class="card">
-        <div>
-          <div class="meta">
-            <span>Drama • 8mins read</span>
-            <span class="badge badge-free">
-              Free
-            </span>
-          </div>
-          <h3>The Final Aria at La Fenice</h3>
-          <p>In 1812 Venice, a celebrated opera soprano discovers the anonymous patron funding her career isn't an admirer of her voice—he's the man her father betrayed twenty years ago. On opening night, she has to decide whether to sing for the applause or burn the theater down with the truth.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('story-1797502577115')">
-          Read Story
-        </button>
-      </div><div class="card">
-        <div>
-          <div class="meta">
-            <span>Life lesson • 10mins read</span>
-            <span class="badge badge-free">
-              Free
-            </span>
-          </div>
-          <h3>The Wall That Outlived the Storm</h3>
-          <p>In 1764 Edinburgh, a seasoned master mason is forced to train a cocky young apprentice who thinks speed is skill—until a single storm tests every wall in the city. A sharp, grounded story about patience, craftsmanship, and why shortcuts always collect interest.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('story-1797502770109')">
-          Read Story
-        </button>
-      </div><div class="card">
-        <div>
-          <div class="meta">
-            <span>Funny • 5mins read</span>
-            <span class="badge badge-free">
-              Free
-            </span>
-          </div>
-          <h3>The Duke Who Fired His Own Eyebrows</h3>
-          <p>In 1758 Madrid, a pompous nobleman hires a famous portrait painter to make him look "like a conquering emperor"—only for the painter to accidentally capture the one thing the Duke can never hide. A crisp, sharp-witted comedy of ego and bad ideas.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('story-1797503432740')">
-          Read Story
-        </button>
-      </div><div class="card">
-        <div>
-          <div class="meta">
-            <span>Romance • 12 mins read</span>
-            <span class="badge badge-free">
-              Free
-            </span>
-          </div>
-          <h3>Every Map Led Back to Clara</h3>
-          <p>In 1776 Rome, a disgraced cartographer who has spent ten years drawing maps for places he never intends to visit meets a fierce, unguarded woman who turns every quiet street into a reason to stay. Warm, honest, and deeply romantic—a story about choosing someone with both eyes open and letting love make you brave again.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('story-1797504168691')">
-          Read Story
-        </button>
-      </div></div>
+    <div class="filter-bar" id="genreFilterBar"></div>
+    <div class="grid" id="storiesGrid"></div>
   </section>
 
   <!-- READER VIEW -->
@@ -406,6 +278,13 @@
       </div>
       <h1 id="readerTitle" style="font-size:1.6rem; margin-bottom:18px;"></h1>
       <div class="story-body" id="readerContent"></div>
+      <div class="reader-footer">
+        <span style="color:var(--muted); font-size:0.88rem;">Enjoyed this chapter?</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-gold btn-sm" onclick="openTipModal()">Support This Story</button>
+          <button class="btn-ghost btn-sm" onclick="showHome()">More Stories</button>
+        </div>
+      </div>
     </article>
   </section>
 
@@ -425,16 +304,20 @@
       </div>
 
       <!-- SETTINGS -->
-      <details style="margin-bottom:18px; background:var(--bg); padding:12px; border-radius:10px; border:1px solid var(--border);" open="">
+      <details style="margin-bottom:18px; background:var(--bg); padding:12px; border-radius:10px; border:1px solid var(--border);" open>
         <summary style="cursor:pointer; font-weight:700; color:var(--gold);">Site, Owner PIN &amp; Paystack Settings</summary>
         <label>Owner PIN</label>
         <input type="text" id="cfgPin">
         <label>Paystack Public Key (pk_live_... or pk_test_...)</label>
         <input type="text" id="cfgPaystack" placeholder="Paste your Paystack public key here">
-        <label>VIP Unlock Price (in your Paystack currency, e.g., 20 for GHS 20 or 5 for USD 5)</label>
+        <label>VIP Unlock Price (in your Paystack currency, e.g., 35 for GHS 35)</label>
         <input type="number" id="cfgPrice">
         <label>Currency Code (e.g., GHS, NGN, USD)</label>
         <input type="text" id="cfgCurrency">
+        <label>Tip Jar Preset Amounts (comma separated, e.g., 10, 20, 50)</label>
+        <input type="text" id="cfgTipAmounts" placeholder="10, 20, 50">
+        <label>Tip Jar Message</label>
+        <input type="text" id="cfgTipMessage" placeholder="If a story stayed with you, leave a tip to support future chapters.">
         <button class="btn-gold btn-sm" style="margin-top:12px;" onclick="saveSiteSettings()">Save Settings</button>
       </details>
 
@@ -471,110 +354,27 @@
 
       <hr style="border:0; border-top:1px solid var(--border); margin:24px 0;">
       <h3>Manage Existing Stories</h3>
-      <div id="studioList"><div class="studio-item">
-        <div>
-          <strong>1. The Locked Safe</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Story • 8 mins read • Free)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1797424691260')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1797424691260')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1797424691260')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>2. Two Tickets One Seat</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Drama • 9 min read • Free)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1797425694707')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1797425694707')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1797425694707')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>3. The Extra Key</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Life lesson • 9 min read • Free)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1797425815326')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1797425815326')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1797425815326')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>4. No Name on the Letterhead</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Power • 20min read • Free)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1797497690937')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1797497690937')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1797497690937')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>5. The Clockmaker's Silence</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Psychology • 10mis read • Free)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1797501879954')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1797501879954')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1797501879954')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>6. The Price of a Quiet Ledger</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (MONEY • 8mins read • Free)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1797502234610')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1797502234610')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1797502234610')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>7. The Final Aria at La Fenice</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Drama • 8mins read • Free)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1797502577115')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1797502577115')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1797502577115')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>8. The Wall That Outlived the Storm</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Life lesson • 10mins read • Free)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1797502770109')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1797502770109')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1797502770109')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>9. The Duke Who Fired His Own Eyebrows</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Funny • 5mins read • Free)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1797503432740')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1797503432740')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1797503432740')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>10. Every Map Led Back to Clara</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Romance • 12 mins read • Free)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1797504168691')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1797504168691')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1797504168691')">Delete</button>
-        </div>
-      </div></div>
+      <div id="studioList"></div>
     </div>
   </section>
 </main>
+
+<!-- TIP JAR MODAL -->
+<div id="tipModal" class="modal-backdrop hidden">
+  <div class="modal">
+    <h2>Support Quiet Chapters</h2>
+    <p id="tipDesc">If a story stayed with you, leave a tip to support future chapters.</p>
+    <div id="tipPresets" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-bottom:12px;"></div>
+    <label>Or enter a custom amount (<span id="tipCurrencyLabel">GHS</span>)</label>
+    <input type="number" id="tipAmountInput" min="1" placeholder="e.g. 25">
+    <label>Your Email Address (for Paystack receipt)</label>
+    <input type="email" id="tipEmail" placeholder="you@example.com">
+    <div style="display:flex; gap:8px; margin-top:14px;">
+      <button class="btn-gold" onclick="startTipPaystack()">Send Support</button>
+      <button class="btn-ghost" onclick="closeModal('tipModal')">Close</button>
+    </div>
+  </div>
+</div>
 
 <!-- PIN MODAL -->
 <div id="pinModal" class="modal-backdrop hidden">
@@ -609,7 +409,9 @@
     "ownerPin": "2026",
     "paystackKey": "pk_live_e1334d81ae10142021e1e9d8dd6e06775103e6c3",
     "vipPrice": 35,
-    "currency": "GHS"
+    "currency": "GHS",
+    "tipAmounts": [10, 20, 50],
+    "tipMessage": "If a story stayed with you, leave a tip to support future chapters."
   },
   "stories": [
     {
@@ -713,12 +515,37 @@
   let isOwner = false;
   let activeGenre = "All";
 
+  function normalizeConfig(cfg) {
+    const base = cfg || {};
+    const parsedTips = Array.isArray(base.tipAmounts)
+      ? base.tipAmounts.map(n => Number(n)).filter(n => n > 0)
+      : [10, 20, 50];
+    return {
+      ownerPin: base.ownerPin || "2026",
+      paystackKey: base.paystackKey || "",
+      vipPrice: Number(base.vipPrice) || 35,
+      currency: (base.currency || "GHS").toUpperCase(),
+      tipAmounts: parsedTips.length > 0 ? parsedTips : [10, 20, 50],
+      tipMessage: base.tipMessage || "If a story stayed with you, leave a tip to support future chapters."
+    };
+  }
+
   function loadState() {
+    const fallback = JSON.parse(document.getElementById("app-data").textContent);
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
-      try { return JSON.parse(saved); } catch (e) {}
+      try {
+        const parsed = JSON.parse(saved);
+        return {
+          config: normalizeConfig(parsed.config),
+          stories: Array.isArray(parsed.stories) ? parsed.stories : fallback.stories
+        };
+      } catch (e) {}
     }
-    return JSON.parse(document.getElementById("app-data").textContent);
+    return {
+      config: normalizeConfig(fallback.config),
+      stories: fallback.stories
+    };
   }
 
   function persistState() {
@@ -865,22 +692,32 @@
   }
 
   function openStudio() {
+    state.config = normalizeConfig(state.config);
     document.getElementById("homeView").classList.add("hidden");
     document.getElementById("readerView").classList.add("hidden");
     document.getElementById("studioView").classList.remove("hidden");
 
     document.getElementById("cfgPin").value = state.config.ownerPin;
     document.getElementById("cfgPaystack").value = state.config.paystackKey || "";
-    document.getElementById("cfgPrice").value = state.config.vipPrice || 20;
+    document.getElementById("cfgPrice").value = state.config.vipPrice || 35;
     document.getElementById("cfgCurrency").value = state.config.currency || "GHS";
+    document.getElementById("cfgTipAmounts").value = state.config.tipAmounts.join(", ");
+    document.getElementById("cfgTipMessage").value = state.config.tipMessage;
     renderStudioList();
   }
 
   function saveSiteSettings() {
-    state.config.ownerPin = document.getElementById("cfgPin").value.trim() || "2026";
-    state.config.paystackKey = document.getElementById("cfgPaystack").value.trim();
-    state.config.vipPrice = Number(document.getElementById("cfgPrice").value) || 20;
-    state.config.currency = document.getElementById("cfgCurrency").value.trim().toUpperCase() || "GHS";
+    const rawTips = document.getElementById("cfgTipAmounts").value;
+    const parsedTips = rawTips.split(",").map(n => Number(n.trim())).filter(n => n > 0);
+
+    state.config = {
+      ownerPin: document.getElementById("cfgPin").value.trim() || "2026",
+      paystackKey: document.getElementById("cfgPaystack").value.trim(),
+      vipPrice: Number(document.getElementById("cfgPrice").value) || 35,
+      currency: (document.getElementById("cfgCurrency").value.trim() || "GHS").toUpperCase(),
+      tipAmounts: parsedTips.length > 0 ? parsedTips : [10, 20, 50],
+      tipMessage: document.getElementById("cfgTipMessage").value.trim() || "If a story stayed with you, leave a tip to support future chapters."
+    };
     persistState();
     alert("Settings saved! Remember to download updated index.html when ready to publish.");
   }
@@ -981,6 +818,56 @@
     document.getElementById("storyBody").value = "";
   }
 
+  // TIP JAR (PAYSTACK)
+  function openTipModal() {
+    const cfg = normalizeConfig(state.config);
+    document.getElementById("tipCurrencyLabel").textContent = cfg.currency;
+    document.getElementById("tipDesc").textContent = cfg.tipMessage;
+
+    const presetsBox = document.getElementById("tipPresets");
+    presetsBox.innerHTML = "";
+    cfg.tipAmounts.forEach(amt => {
+      const btn = document.createElement("button");
+      btn.className = "btn-ghost btn-sm";
+      btn.textContent = `${cfg.currency} ${amt}`;
+      btn.onclick = () => {
+        document.getElementById("tipAmountInput").value = amt;
+      };
+      presetsBox.appendChild(btn);
+    });
+
+    document.getElementById("tipAmountInput").value = cfg.tipAmounts[0] || 10;
+    document.getElementById("tipModal").classList.remove("hidden");
+  }
+
+  function startTipPaystack() {
+    const email = document.getElementById("tipEmail").value.trim();
+    const amount = Number(document.getElementById("tipAmountInput").value);
+    if (!email || !email.includes("@")) {
+      alert("Please enter a valid email address.");
+      return;
+    }
+    if (!amount || amount < 1) {
+      alert("Please choose or enter a valid tip amount.");
+      return;
+    }
+    if (!state.config.paystackKey) {
+      alert("Tip Jar is not activated yet. Add your Paystack Public Key inside Author Studio first.");
+      return;
+    }
+    const handler = PaystackPop.setup({
+      key: state.config.paystackKey,
+      email: email,
+      amount: Math.round(amount * 100),
+      currency: state.config.currency || "GHS",
+      callback: function() {
+        closeModal("tipModal");
+        alert("Thank you for supporting Quiet Chapters! Your tip was received.");
+      }
+    });
+    handler.openIframe();
+  }
+
   // PAYSTACK VIP UNLOCK
   function openVipModal() {
     document.getElementById("vipDesc").textContent =
@@ -1045,6 +932,5 @@
 
   renderStories();
 </script>
-
-
-</body></html>
+</body>
+</html>
