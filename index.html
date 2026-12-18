@@ -158,7 +158,10 @@
 
     .author-info {
       margin-top: 40px;
-      padding: 24px 4px 8px;
+      padding: 24px 18px;
+      background: linear-gradient(180deg, rgba(21, 25, 36, 0.78), rgba(12, 14, 20, 0.95));
+      border-left: 2px solid var(--gold);
+      border-radius: 0 12px 12px 0;
       color: var(--muted);
       font-size: 0.94rem;
       line-height: 1.7;
@@ -173,11 +176,17 @@
     }
     .author-statement {
       color: var(--text);
-      font-size: 1rem;
-      max-width: 620px;
+      font-size: 1.02rem;
+      max-width: 640px;
+    }
+    .author-sub {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      max-width: 600px;
     }
     .author-footer-row {
-      margin-top: 14px;
+      margin-top: 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -307,7 +316,8 @@
 
     <footer class="author-info">
       <div class="author-kicker">Author</div>
-      <p class="author-statement">Elijah is a writer of historical stories about power, human nature, money, and love.</p>
+      <p class="author-statement">Written by Elijah — short historical fiction on leverage, human nature, and what money costs when nobody is watching.</p>
+      <p class="author-sub">Character studies and parables built for slow reading rather than loud feeds.</p>
       <div class="author-footer-row">
         <span><a href="mailto:nanakophibelling@gmail.com">nanakophibelling@gmail.com</a></span>
         <button class="btn-ghost btn-sm" onclick="openPrivacyModal()">Privacy</button>
