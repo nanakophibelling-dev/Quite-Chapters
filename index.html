@@ -156,6 +156,27 @@
     .card h3 { font-size: 1.15rem; margin-bottom: 6px; }
     .card p { color: var(--muted); font-size: 0.92rem; }
 
+    .author-info {
+      margin-top: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+    .author-info strong {
+      color: var(--text);
+    }
+    .author-info a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+    .author-info a:hover {
+      text-decoration: underline;
+    }
+
     .reader-box, .studio-box {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -262,259 +283,12 @@
       <p>Historical stories of power, quiet leverage, human nature, and lasting lessons—crafted for unhurried reading.</p>
     </div>
     <div class="filter-bar" id="genreFilterBar"><button class="filter-btn active">All</button><button class="filter-btn">Power</button><button class="filter-btn">Psychology</button><button class="filter-btn">Money</button><button class="filter-btn">Drama</button><button class="filter-btn">Funny</button><button class="filter-btn">Romance</button><button class="filter-btn">Story</button><button class="filter-btn">Life lesson</button></div>
-    <div class="grid" id="storiesGrid"><div class="card">
-        <div>
-          <div class="meta">
-            <span>Story • 8 mins read</span>
-            <span class="badge badge-free">
-              Free
-            </span>
-          </div>
-          <h3>The Locked Safe</h3>
-          <p>A loyal night guard finds an unlocked safe in an empty office—and a test that reveals who can truly be trusted when nobody is watching.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('story-1797424691260')">
-          Read Story
-        </button>
-      </div><div class="card">
-        <div>
-          <div class="meta">
-            <span>Drama • 9 min read</span>
-            <span class="badge badge-free">
-              Free
-            </span>
-          </div>
-          <h3>Two Tickets One Seat</h3>
-          <p>Two strangers claim the same last-minute flight seat, and a painful sacrifice teaches a businessman what real success looks like.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('story-1797425694707')">
-          Read Story
-        </button>
-      </div><div class="card">
-        <div>
-          <div class="meta">
-            <span>Life lesson • 9 min read</span>
-            <span class="badge badge-free">
-              Free
-            </span>
-          </div>
-          <h3>The Extra Key</h3>
-          <p>A young man buys his first apartment and discovers the previous owner never really left—uncovering a lesson about loneliness, gratitude, and family.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('story-1797425815326')">
-          Read Story
-        </button>
-      </div><div class="card">
-        <div>
-          <div class="meta">
-            <span>Power • 20min read</span>
-            <span class="badge badge-free">
-              Free
-            </span>
-          </div>
-          <h3>No Name on the Letterhead</h3>
-          <p>Nobody in Vienna called Julian Vance a kingmaker until the third year an imperial minister wept in his chamber above a bakery in 1742. In an era where loud lords buy proclamations and lose estates overnight, Julian plays a colder game—trading silence, leverage, and quiet arithmetic behind closed doors.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('story-1797497690937')">
-          Read Story
-        </button>
-      </div><div class="card">
-        <div>
-          <div class="meta">
-            <span>Psychology • 10mis read</span>
-            <span class="badge badge-free">
-              Free
-            </span>
-          </div>
-          <h3>The Clockmaker's Silence</h3>
-          <p>In 1789 Paris, a royal clockmaker realizes the aristocrats aren't buying his watches to tell time—they're buying them to watch each other sweat. A quiet, unsettling study in perception, insecurity, and the strange power of a room that refuses to speak first.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('story-1797501879954')">
-          Read Story
-        </button>
-      </div><div class="card">
-        <div>
-          <div class="meta">
-            <span>MONEY • 8mins read</span>
-            <span class="badge badge-free">
-              Free
-            </span>
-          </div>
-          <h3>The Price of a Quiet Ledger</h3>
-          <p>In 1637 Amsterdam, a quiet ledger clerk watches the richest merchants in Europe lose their fortunes chasing tulip bulbs—and makes a fortune doing the only thing nobody else will do. A sharp, timeless story about greed, liquidity, and the real price of panic.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('story-1797502234610')">
-          Read Story
-        </button>
-      </div><div class="card">
-        <div>
-          <div class="meta">
-            <span>Drama • 8mins read</span>
-            <span class="badge badge-free">
-              Free
-            </span>
-          </div>
-          <h3>The Final Aria at La Fenice</h3>
-          <p>In 1812 Venice, a celebrated opera soprano discovers the anonymous patron funding her career isn't an admirer of her voice—he's the man her father betrayed twenty years ago. On opening night, she has to decide whether to sing for the applause or burn the theater down with the truth.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('story-1797502577115')">
-          Read Story
-        </button>
-      </div><div class="card">
-        <div>
-          <div class="meta">
-            <span>Life lesson • 10mins read</span>
-            <span class="badge badge-free">
-              Free
-            </span>
-          </div>
-          <h3>The Wall That Outlived the Storm</h3>
-          <p>In 1764 Edinburgh, a seasoned master mason is forced to train a cocky young apprentice who thinks speed is skill—until a single storm tests every wall in the city. A sharp, grounded story about patience, craftsmanship, and why shortcuts always collect interest.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('story-1797502770109')">
-          Read Story
-        </button>
-      </div><div class="card">
-        <div>
-          <div class="meta">
-            <span>Funny • 5mins read</span>
-            <span class="badge badge-free">
-              Free
-            </span>
-          </div>
-          <h3>The Duke Who Fired His Own Eyebrows</h3>
-          <p>In 1758 Madrid, a pompous nobleman hires a famous portrait painter to make him look "like a conquering emperor"—only for the painter to accidentally capture the one thing the Duke can never hide. A crisp, sharp-witted comedy of ego and bad ideas.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('story-1797503432740')">
-          Read Story
-        </button>
-      </div><div class="card">
-        <div>
-          <div class="meta">
-            <span>Romance • 12 mins read</span>
-            <span class="badge badge-free">
-              Free
-            </span>
-          </div>
-          <h3>Every Map Led Back to Clara</h3>
-          <p>In 1776 Rome, a disgraced cartographer who has spent ten years drawing maps for places he never intends to visit meets a fierce, unguarded woman who turns every quiet street into a reason to stay. Warm, honest, and deeply romantic—a story about choosing someone with both eyes open and letting love make you brave again.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('story-1797504168691')">
-          Read Story
-        </button>
-      </div><div class="card">
-        <div>
-          <div class="meta">
-            <span>Power • 10 mins read</span>
-            <span class="badge badge-locked">
-              VIP Unlocked
-            </span>
-          </div>
-          <h3>The Chair Nobody Wanted</h3>
-          <p>In 1748 Bristol, when the aging master of a great shipping house prepares to step down, his senior deputies fight over the banquet hall and the council room while the quiet clerk takes the ledger nobody wanted and quietly wins the harbor.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('story-1797598429212')">
-          Read Story
-        </button>
-      </div><div class="card">
-        <div>
-          <div class="meta">
-            <span>Psychology • 10 min read</span>
-            <span class="badge badge-free">
-              Free
-            </span>
-          </div>
-          <h3>The Empty Bench</h3>
-          <p>: In 1762 Vienna, a proud merchant believes every stranger in the city is judging his clothes and mistakes until an old cabinetmaker reveals how the mind invents its own crowd.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('story-1797598888068')">
-          Read Story
-        </button>
-      </div><div class="card">
-        <div>
-          <div class="meta">
-            <span>Money • 10 min read</span>
-            <span class="badge badge-free">
-              Free
-            </span>
-          </div>
-          <h3>The Two Envelopses</h3>
-          <p>In 1774 Amsterdam, two brothers inherit the exact same sum from their mother; one spends to look rich in the tavern while the other puts his coin to work and builds lasting freedom.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('story-1797599271006')">
-          Read Story
-        </button>
-      </div><div class="card">
-        <div>
-          <div class="meta">
-            <span>Drama • 10 min read</span>
-            <span class="badge badge-free">
-              Free
-            </span>
-          </div>
-          <h3>The Sealed Letter</h3>
-          <p>In 1781 Edinburgh, a daughter keeps her estranged father's final letter unopened for three years until a solicitor's summons forces her to learn the quiet sacrifice behind the night he disappeared.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('story-1797600816931')">
-          Read Story
-        </button>
-      </div><div class="card">
-        <div>
-          <div class="meta">
-            <span>Life lesson • 11 min read</span>
-            <span class="badge badge-free">
-              Free
-            </span>
-          </div>
-          <h3>The Bridge That Waited for the Rain</h3>
-          <p>In 1786 Gloucestershire, an impatient young surveyor rushes to finish a timber footbridge before the autumn floods until an old farmer teaches him why real work never spares the beam.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('story-1797601456281')">
-          Read Story
-        </button>
-      </div><div class="card">
-        <div>
-          <div class="meta">
-            <span>Romance • 10 min read</span>
-            <span class="badge badge-free">
-              Free
-            </span>
-          </div>
-          <h3>The Worst Proposal in Lyon</h3>
-          <p>In 1794 Lyon, a painfully shy clockmaker spends four months rehearsing the most poetic marriage proposal in France—only for a goose, a broken umbrella, and a sneeze to ruin every single line.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('story-1797601938294')">
-          Read Story
-        </button>
-      </div><div class="card">
-        <div>
-          <div class="meta">
-            <span>Story • 10 min read</span>
-            <span class="badge badge-free">
-              Free
-            </span>
-          </div>
-          <h3>The Stone Mason of the Eastern Gate</h3>
-          <p>In 114 AD along the eastern frontier of Rome, an aging stonemason refuses to carve a hurried cornerstone for a proud governor's archway, knowing only true granite survives the centuries</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('story-1797602471434')">
-          Read Story
-        </button>
-      </div><div class="card">
-        <div>
-          <div class="meta">
-            <span>Funny • 10 min read</span>
-            <span class="badge badge-free">
-              Free
-            </span>
-          </div>
-          <h3>The Parrot Who Ruined a Funeral</h3>
-          <p>In 214 BC Alexandria, a miserly merchant leaves his entire fortune to his talking parrot until the reading of the scroll, when the bird decides to repeat every private insult his master ever whispered about the greedy relatives sitting in the hall.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('story-1797602945023')">
-          Read Story
-        </button>
-      </div></div>
+    <div class="grid" id="storiesGrid"></div>
+
+    <footer class="author-info">
+      <p><strong>Elijah</strong> is a writer of historical stories about power, human nature, money, and love.</p>
+      <p style="margin-top:6px;">Contact: <a href="mailto:nanakophibelling@gmail.com">nanakophibelling@gmail.com</a></p>
+    </footer>
   </section>
 
   <!-- READER VIEW -->
@@ -605,187 +379,7 @@
 
       <hr style="border:0; border-top:1px solid var(--border); margin:24px 0;">
       <h3>Manage Existing Stories</h3>
-      <div id="studioList"><div class="studio-item">
-        <div>
-          <strong>1. The Locked Safe</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Story • 8 mins read • Free)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1797424691260')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1797424691260')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1797424691260')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>2. Two Tickets One Seat</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Drama • 9 min read • Free)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1797425694707')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1797425694707')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1797425694707')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>3. The Extra Key</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Life lesson • 9 min read • Free)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1797425815326')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1797425815326')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1797425815326')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>4. No Name on the Letterhead</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Power • 20min read • Free)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1797497690937')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1797497690937')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1797497690937')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>5. The Clockmaker's Silence</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Psychology • 10mis read • Free)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1797501879954')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1797501879954')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1797501879954')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>6. The Price of a Quiet Ledger</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (MONEY • 8mins read • Free)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1797502234610')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1797502234610')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1797502234610')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>7. The Final Aria at La Fenice</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Drama • 8mins read • Free)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1797502577115')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1797502577115')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1797502577115')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>8. The Wall That Outlived the Storm</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Life lesson • 10mins read • Free)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1797502770109')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1797502770109')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1797502770109')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>9. The Duke Who Fired His Own Eyebrows</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Funny • 5mins read • Free)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1797503432740')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1797503432740')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1797503432740')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>10. Every Map Led Back to Clara</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Romance • 12 mins read • Free)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1797504168691')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1797504168691')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1797504168691')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>11. The Chair Nobody Wanted</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Power • 10 mins read • VIP Locked)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1797598429212')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1797598429212')">Make Free</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1797598429212')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>12. The Empty Bench</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Psychology • 10 min read • Free)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1797598888068')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1797598888068')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1797598888068')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>13. The Two Envelopses</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Money • 10 min read • Free)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1797599271006')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1797599271006')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1797599271006')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>14. The Sealed Letter</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Drama • 10 min read • Free)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1797600816931')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1797600816931')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1797600816931')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>15. The Bridge That Waited for the Rain</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Life lesson • 11 min read • Free)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1797601456281')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1797601456281')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1797601456281')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>16. The Worst Proposal in Lyon</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Romance • 10 min read • Free)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1797601938294')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1797601938294')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1797601938294')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>17. The Stone Mason of the Eastern Gate</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Story • 10 min read • Free)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1797602471434')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1797602471434')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1797602471434')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>18. The Parrot Who Ruined a Funeral</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Funny • 10 min read • Free)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1797602945023')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1797602945023')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1797602945023')">Delete</button>
-        </div>
-      </div></div>
+      <div id="studioList"></div>
     </div>
   </section>
 </main>
