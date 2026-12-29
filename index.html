@@ -186,8 +186,57 @@
     .card h3 { font-family: Georgia, serif; font-size: 1.18rem; margin-bottom: 6px; color: var(--text); }
     .card p { color: var(--muted); font-size: 0.92rem; }
 
-    .editorial-note {
+    .tip-jar-inline {
       margin-top: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 6px 18px rgba(28, 25, 23, 0.04);
+    }
+    .tip-jar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .tip-jar-inline h2 {
+      font-family: Georgia, serif;
+      font-size: 1.2rem;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .tip-jar-inline p {
+      color: var(--muted);
+      font-size: 0.93rem;
+      max-width: 600px;
+    }
+    .tip-jar-presets {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .tip-jar-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr auto;
+      gap: 10px;
+      align-items: end;
+    }
+    @media (max-width: 680px) {
+      .tip-jar-grid { grid-template-columns: 1fr; }
+    }
+    .tip-jar-status {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      min-height: 1.2em;
+    }
+
+    .editorial-note {
+      margin-top: 24px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -350,348 +399,32 @@
       <h1>Achieved Chapters</h1>
       <p>Historical stories of power, quiet leverage, human nature, and lasting lessons—crafted for unhurried reading, with multi-part serials in their own clean pages.</p>
     </div>
-    <div class="filter-bar" id="genreFilterBar"><button class="filter-btn active">All</button><button class="filter-btn">Power</button><button class="filter-btn">Psychology</button><button class="filter-btn">Money</button><button class="filter-btn">Drama</button><button class="filter-btn">Funny</button><button class="filter-btn">Romance</button><button class="filter-btn">Moral Parable</button><button class="filter-btn">Story</button><button class="filter-btn">Life Lesson</button></div>
-    <div class="grid" id="storiesGrid"><div class="card">
+    <div class="filter-bar" id="genreFilterBar"></div>
+    <div class="grid" id="storiesGrid"></div>
+
+    <section class="tip-jar-inline" id="inlineTipJar" aria-label="Tip Jar">
+      <div class="tip-jar-top">
         <div>
-          <div class="meta">
-            <span>Psychology • 2 parts</span>
-            <span>
-              <span class="badge badge-multi">Multi-Page</span>
-              <span class="badge badge-free">
-                Free
-              </span>
-            </span>
-          </div>
-          <h3>The Unspoken Room</h3>
-          <p>In 1791 Lisbon, a quiet apothecary discovers why the most feared merchant in the city always lets his rivals talk themselves into a trap.</p>
+          <div class="author-kicker" style="margin-bottom:4px;">Tip Jar</div>
+          <h2>Support Achieved Chapters</h2>
+          <p id="inlineTipDesc">If a story stayed with you, leave a tip to support future chapters.</p>
         </div>
-        <button class="btn-ghost" onclick="openStory('story-1797877685001')">
-          Start Part I →
-        </button>
-      </div><div class="card">
+        <button class="btn-ghost btn-sm" type="button" onclick="openTipModal()">Open Modal</button>
+      </div>
+      <div class="tip-jar-presets" id="inlineTipPresets"></div>
+      <div class="tip-jar-grid">
         <div>
-          <div class="meta">
-            <span>Moral Parable • 2 parts</span>
-            <span>
-              <span class="badge badge-multi">Multi-Page</span>
-              <span class="badge badge-free">
-                Free
-              </span>
-            </span>
-          </div>
-          <h3>The Locked Safe</h3>
-          <p>At 2:15 AM, a night guard finds the director's safe open, a silver key, and a note addressed to him: "The man who walks out at 3:00 AM is not who he says he is.</p>
+          <label for="inlineTipAmount" style="margin-top:0;">Amount (<span id="inlineTipCurrencyLabel">GHS</span>)</label>
+          <input type="number" id="inlineTipAmount" min="1" step="0.5" value="10" inputmode="decimal">
         </div>
-        <button class="btn-ghost" onclick="openStory('story-1797963264267')">
-          Start Part I →
-        </button>
-      </div><div class="card">
         <div>
-          <div class="meta">
-            <span>Moral parable • 2 parts</span>
-            <span>
-              <span class="badge badge-multi">Multi-Page</span>
-              <span class="badge badge-free">
-                Free
-              </span>
-            </span>
-          </div>
-          <h3>Two Tickets One Seat</h3>
-          <p>A double-booked seat forces a struggling businessman to choose between saving his company or helping a desperate mother—until he sees her outside the terminal.</p>
+          <label for="inlineTipEmail" style="margin-top:0;">Email (for receipt)</label>
+          <input type="email" id="inlineTipEmail" placeholder="you@example.com">
         </div>
-        <button class="btn-ghost" onclick="openStory('story-1797964969811')">
-          Start Part I →
-        </button>
-      </div><div class="card">
-        <div>
-          <div class="meta">
-            <span>Story • 2 parts</span>
-            <span>
-              <span class="badge badge-multi">Multi-Page</span>
-              <span class="badge badge-free">
-                Free
-              </span>
-            </span>
-          </div>
-          <h3>The Extra Key</h3>
-          <p>Leo sets up a camera after noticing small chores done in his apartment—and catches the former owner stepping through the door at noon.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('story-1797966971448')">
-          Start Part I →
-        </button>
-      </div><div class="card">
-        <div>
-          <div class="meta">
-            <span>Power • 3 parts</span>
-            <span>
-              <span class="badge badge-multi">Multi-Page</span>
-              <span class="badge badge-free">
-                Free
-              </span>
-            </span>
-          </div>
-          <h3>No Name on the Letterhead</h3>
-          <p>Nobody in Vienna called Julian Vance a kingmaker until the third year an imperial minister wept in his chamber above a bakery in 1742. In an era where loud lords buy proclamations and lose estates overnight, Julian plays a colder game-trading silence, leverage, and quiet arithmetic behind closed doors.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('story-1798465547997')">
-          Start Part I →
-        </button>
-      </div><div class="card">
-        <div>
-          <div class="meta">
-            <span>Psychology • 2 parts</span>
-            <span>
-              <span class="badge badge-multi">Multi-Page</span>
-              <span class="badge badge-free">
-                Free
-              </span>
-            </span>
-          </div>
-          <h3>The Clockmaker's Silence</h3>
-          <p>In 1789 Paris, a royal clockmaker realizes the aristocrats aren't buying his watches to tell time-they're buying them to watch each other sweat. A quiet, unsettling study in perception, insecurity, and the strange power of a room that refuses to speak first.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('story-1798472969100')">
-          Start Part I →
-        </button>
-      </div><div class="card">
-        <div>
-          <div class="meta">
-            <span>Money • 2 parts</span>
-            <span>
-              <span class="badge badge-multi">Multi-Page</span>
-              <span class="badge badge-free">
-                Free
-              </span>
-            </span>
-          </div>
-          <h3>The Price of a Quiet Ledger</h3>
-          <p>While Amsterdam trades workshops and silver for tulip slips in 1637, Pieter van Dijk keeps a quiet ledger—and waits for the tavern to run out of wine.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('story-1798476288965')">
-          Start Part I →
-        </button>
-      </div><div class="card">
-        <div>
-          <div class="meta">
-            <span>Drama • 2 parts</span>
-            <span>
-              <span class="badge badge-multi">Multi-Page</span>
-              <span class="badge badge-free">
-                Free
-              </span>
-            </span>
-          </div>
-          <h3>The Final Aria at La Fenice</h3>
-          <p>In 1812 Venice, a celebrated opera soprano discovers the anonymous patron funding her career isn't an admirer of her voice—he's the man her father betrayed twenty years ago. On opening night, she has to decide whether to sing for the applause or burn the theater down with the truth.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('story-1798477550045')">
-          Start Part I →
-        </button>
-      </div><div class="card">
-        <div>
-          <div class="meta">
-            <span>Life Lesson • 2 parts</span>
-            <span>
-              <span class="badge badge-multi">Multi-Page</span>
-              <span class="badge badge-free">
-                Free
-              </span>
-            </span>
-          </div>
-          <h3>The Wall That Outlived the Storm</h3>
-          <p>In 1764 Edinburgh, a seasoned master mason is forced to train a cocky young apprentice who thinks speed is skill—until a single storm tests every wall in the city. A sharp, grounded story about patience, craftsmanship, and why shortcuts always collect interest.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('story-1798478956441')">
-          Start Part I →
-        </button>
-      </div><div class="card">
-        <div>
-          <div class="meta">
-            <span>Funny • 2 parts</span>
-            <span>
-              <span class="badge badge-multi">Multi-Page</span>
-              <span class="badge badge-free">
-                Free
-              </span>
-            </span>
-          </div>
-          <h3>The Duke Who Fired His Own Eyebrows</h3>
-          <p>In 1758 Madrid, a pompous nobleman hires a famous portrait painter to make him look "like a conquering emperor"—only for the painter to accidentally capture the one thing the Duke can never hide. A crisp, sharp-witted comedy of ego and bad ideas.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('story-1798479487773')">
-          Start Part I →
-        </button>
-      </div><div class="card">
-        <div>
-          <div class="meta">
-            <span>Romance • 3 parts</span>
-            <span>
-              <span class="badge badge-multi">Multi-Page</span>
-              <span class="badge badge-free">
-                Free
-              </span>
-            </span>
-          </div>
-          <h3>Every Map Led Back to Clara</h3>
-          <p>In 1776 Rome, a disgraced cartographer who has spent ten years drawing maps for places he never intends to visit meets a fierce, unguarded woman who turns every quiet street into a reason to stay. Warm, honest, and deeply romantic—a story about choosing someone with both eyes open and letting love make you brave again.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('story-1798480177281')">
-          Start Part I →
-        </button>
-      </div><div class="card">
-        <div>
-          <div class="meta">
-            <span>Power • 2 parts</span>
-            <span>
-              <span class="badge badge-multi">Multi-Page</span>
-              <span class="badge badge-free">
-                Free
-              </span>
-            </span>
-          </div>
-          <h3>The Chair Nobody Wanted</h3>
-          <p>In 1748 Bristol, two ambitious deputies fight for the spotlight while Thomas Mercer claims the dullest duty—and quietly wins the entire shipping house.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('story-1798482298327')">
-          Start Part I →
-        </button>
-      </div><div class="card">
-        <div>
-          <div class="meta">
-            <span>Psychology • 2 parts</span>
-            <span>
-              <span class="badge badge-multi">Multi-Page</span>
-              <span class="badge badge-free">
-                Free
-              </span>
-            </span>
-          </div>
-          <h3>The Empty Bench</h3>
-          <p>In 1762 Vienna, a proud merchant believes every stranger in the city is judging his clothes and mistakes until an old cabinetmaker reveals how the mind invents its own crowd.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('story-1798483085504')">
-          Start Part I →
-        </button>
-      </div><div class="card">
-        <div>
-          <div class="meta">
-            <span>Drama • 2 parts</span>
-            <span>
-              <span class="badge badge-multi">Multi-Page</span>
-              <span class="badge badge-free">
-                Free
-              </span>
-            </span>
-          </div>
-          <h3>The Sealed Letter</h3>
-          <p>In 1780s Edinburgh, three years of bitterness unravel when Clara finally breaks the wax seal on her father's farewell letter.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('story-1798483624470')">
-          Start Part I →
-        </button>
-      </div><div class="card">
-        <div>
-          <div class="meta">
-            <span>Life lesson • 3 parts</span>
-            <span>
-              <span class="badge badge-multi">Multi-Page</span>
-              <span class="badge badge-free">
-                Free
-              </span>
-            </span>
-          </div>
-          <h3>The Lighthouse Keeper's Ledger</h3>
-          <p>Every shortcut feels like cleverness until the tide comes in. One winter storm is all it takes to expose what Arthur Pendelton tried to bury.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('story-1798487412255')">
-          Start Part I →
-        </button>
-      </div><div class="card">
-        <div>
-          <div class="meta">
-            <span>Romance • 2 parts</span>
-            <span>
-              <span class="badge badge-multi">Multi-Page</span>
-              <span class="badge badge-free">
-                Free
-              </span>
-            </span>
-          </div>
-          <h3>The Worst Proposal in Lyon</h3>
-          <p>In 1794 Lyon, a clockmaker's four-month proposal speech is ruined by an angry goose and a puddle—leaving him nothing to offer but the truth.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('story-1798489728170')">
-          Start Part I →
-        </button>
-      </div><div class="card">
-        <div>
-          <div class="meta">
-            <span>Life Lesson • 2 parts</span>
-            <span>
-              <span class="badge badge-multi">Multi-Page</span>
-              <span class="badge badge-free">
-                Free
-              </span>
-            </span>
-          </div>
-          <h3>The Stone Mason of the Eastern Gate</h3>
-          <p>In 114 AD Dura, an old stonemason hauls granite at night to crown a governor's arch—knowing the paint will fade long before the keystone.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('story-1798490271635')">
-          Start Part I →
-        </button>
-      </div><div class="card">
-        <div>
-          <div class="meta">
-            <span>Funny • 2 parts</span>
-            <span>
-              <span class="badge badge-multi">Multi-Page</span>
-              <span class="badge badge-free">
-                Free
-              </span>
-            </span>
-          </div>
-          <h3>The Parrot Who Ruined a Funeral</h3>
-          <p>In 214 BC Alexandria, a miserly merchant leaves his entire fortune to his talking parrot until the reading of the scroll, when the bird decides to repeat every private insult his master ever whispered about the greedy relatives sitting in the hall.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('story-1798491047783')">
-          Start Part I →
-        </button>
-      </div><div class="card">
-        <div>
-          <div class="meta">
-            <span>Money • 6 min</span>
-            <span>
-              <span class="badge badge-multi">Multi-Page</span>
-              <span class="badge badge-free">
-                Free
-              </span>
-            </span>
-          </div>
-          <h3>The Two Envelopes</h3>
-          <p>In 1774 Amsterdam, two brothers open identical envelopes—one buys applause and wine, while the other turns tools and reserves into leverage.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('story-1798491797686')">
-          Start Part I →
-        </button>
-      </div><div class="card">
-        <div>
-          <div class="meta">
-            <span>Power • 2 parts</span>
-            <span>
-              <span class="badge badge-multi">Multi-Page</span>
-              <span class="badge badge-free">
-                Free
-              </span>
-            </span>
-          </div>
-          <h3>The Gate That Closed on the Wolf</h3>
-          <p>In 184 AD along the northern grain road, a single ruthless mercenary humiliates a hundred farmers and guards until an old scribe shows them that unity without a spine is only a larger feast.</p>
-        </div>
-        <button class="btn-ghost" onclick="openStory('story-1798492507323')">
-          Start Part I →
-        </button>
-      </div></div>
+        <button class="btn-accent" id="inlineTipBtn" type="button" onclick="startInlineTipPaystack()">Tip GHS 10</button>
+      </div>
+      <p class="tip-jar-status" id="inlineTipStatus" role="status" aria-live="polite"></p>
+    </section>
 
     <section class="editorial-note" aria-label="About Achieved Chapters Publishing">
       <h2>What You Will Find Here</h2>
@@ -724,44 +457,7 @@
         <span id="readerTime">10 min read</span>
       </div>
       <h1 id="readerTitle" style="font-family:Georgia,serif; font-size:1.7rem; margin-bottom:18px;">The Wall That Outlived the Storm</h1>
-      <div class="story-body" id="readerContent"><p>I. The Mason Who Laid One Stone at a Time
-In Edinburgh, men measured a builder's worth by what remained standing after a winter gale off the Firth of Forth.
-Thomas Reid had spent thirty-four years laying ashlar stone along the Old Town wynds. He was fifty-six, broad in the shoulders, with knuckles thick as walnuts and a voice that never rose above the clink of a mason's hammer. While younger builders raced to throw up tall tenements before autumn rains set in, Thomas worked slowly—testing every bed of mortar, leveling every course with a plumb bob, and throwing out any block with a hairline flaw.
-"You're losing half the season, old man," his new apprentice, Callum, remarked one crisp morning in May of 1764. Callum was twenty-one, quick-wristed, and desperate to make his name before his twenty-fifth year. "MacLeod's crew already has two walls up on the High Street. By July they'll be roofing."
-Thomas tapped a stone gently with his mallet, listening to the dull, solid ring that told him there were no hollow pockets beneath.
-"A wall isn't a race, Callum," Thomas said evenly. "It's an argument with gravity. And gravity never gets tired."
-Callum snorted softly, lifting a heavy block too fast and scraping the corner against a timber scaffolding post. He didn't even pause to inspect the chip. He slapped mortar onto the gap and slid the stone into place.
-Thomas watched the chipped corner disappear into the line. He said nothing. Some lessons only sink in when the ground itself delivers them.
-II. The Shortcut That Looked Like Speed
-All through June and July, Callum pushed for pace.
-Whenever Thomas spent twenty minutes dressing a lintel so rainwater would shed cleanly away from the masonry, Callum muttered about wasted hours. Whenever the older man mixed a fresh batch of lime mortar because the sun had dried the first too fast, Callum used leftover mix from the bucket to save a trip to the trough.
-"Nobody checks what's behind the plaster once the paint dries," Callum argued one hot afternoon in August as sweat darkened his linen shirt. "The merchant pays for the finished room, not the hour you spent squinting at a spirit level."
-"The merchant pays once," Thomas replied, setting his trowel down. "The wind and frost collect rent every year for a century. If you cut corners where the eye can't see them today, you're only borrowing time from a future version of yourself who won't have the strength to fix it."
-Callum rolled his shoulders, unconvinced. To him, caution looked like fear, and speed looked like ambition.
-By September, MacLeod's rushed tenements on the High Street stood proud and tall, plastered white and ready for tenants before winter set in. Thomas and Callum's courtyard retaining wall and stone gable were still only two-thirds finished.
-"See?" Callum said as they packed their tools at dusk. "MacLeod's counting rent. We're still counting stones."
-"We'll see who counts what in November," Thomas said quietly.
-III. November on the Ridge
-The November gale hit Edinburgh on a Thursday night without mercy.
-Rain drove sideways off the sea in freezing sheets, turning narrow closes into rushing streams and rattling slate roofs across the ridge. Inside his rented loft near the Grassmarket, Callum lay awake listening to the wind howl through the rafters, secretly proud that he had chosen a trade that kept a roof over his head.
-At dawn, the storm eased into a cold, silver drizzle.
-Callum pulled on his coat and walked up toward the High Street first, curious to see how MacLeod's fast-built tenements had weathered the night.
-Halfway up the slope, the smell of wet lime and splintered timber met him before he turned the corner.
-MacLeod's north gable had bowed outward near the middle and spilled a cascade of wet stone and shattered joists across the lane. Nobody was hurt—the building hadn't been occupied yet—but the entire upper wall would have to be stripped down and rebuilt from scratch. MacLeod stood in the mud with both hands on his head, cursing the weather, the lime-burner, and the day he ever rushed a single course.
-Callum's stomach tightened. He turned and hurried toward their own work site on the lower terrace.
-Halfway there, he saw Thomas already standing beside the courtyard wall, hands behind his back, inspecting the stonework in the pale morning light.
-Every stone held. Not a single joint had opened. Rainwater ran cleanly off the dressed coping stones and down the stone channel Thomas had carved weeks earlier, leaving the mortar tight and dry beneath.
-Callum walked up slowly, his earlier swagger gone. "The gable held."
-"Of course it held," Thomas said mildly. "We built it for November, not for June."
-Callum looked down at his calloused hands. For the first time in months, he didn't feel clever for moving fast. He felt small for moving carelessly.
-"I chipped that corner block in May," Callum admitted quietly, staring at the wet cobbles. "And I used dried mortar on the east pier in July because I didn't want to walk back to the trough."
-Thomas turned his head slightly, his gaze steady and unhurried. "I know. I saw both."
-"Why didn't you stop me?"
-"Because if I stop you every time you trip," Thomas said softly, "you never learn how to watch your step. The wall didn't fall because of one chipped stone, Callum. It stood because the rest of the work was honest. Next time, don't wait for a gale to show you what rushing costs."
-IV. What Lasts
-That afternoon, Thomas handed Callum a fresh plumb bob and a clean trowel.
-"Grab the lime bucket," Thomas said, nodding toward the south wall. "We're going to lay it right—one stone at a time."
-Callum picked up the bucket. This time, he didn't rush to the trough, and he didn't skip a single check along the line. He had finally learned the hardest truth of any craft—and any life: speed only matters if what you build survives the weather.</p></div>
+      <div class="story-body" id="readerContent"></div>
       <div class="reader-footer">
         <span style="color:var(--muted); font-size:0.88rem;">Enjoyed this chapter?</span>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -837,207 +533,7 @@ Callum picked up the bucket. This time, he didn't rush to the trough, and he did
 
       <hr style="border:0; border-top:1px solid var(--border); margin:24px 0;">
       <h3 style="font-family:Georgia,serif;">Manage Existing Stories</h3>
-      <div id="studioList"><div class="studio-item">
-        <div>
-          <strong>1. The Unspoken Room</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Psychology • 2 parts • Free • Page: stories/unspoken-room-part-1.html)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1797877685001')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1797877685001')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1797877685001')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>2. The Locked Safe</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Moral Parable • 2 parts • Free • Page: stories/the-locked-safe-part-1.html)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1797963264267')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1797963264267')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1797963264267')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>3. Two Tickets One Seat</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Moral parable • 2 parts • Free • Page: stories/two-tickets-one-seat-part-1.html)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1797964969811')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1797964969811')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1797964969811')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>4. The Extra Key</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Story • 2 parts • Free • Page: stories/the-extra-key-part-1.html)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1797966971448')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1797966971448')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1797966971448')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>5. No Name on the Letterhead</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Power • 3 parts • Free • Page: stories/no-name-on-the-letterhead-part-1.html)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1798465547997')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1798465547997')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1798465547997')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>6. The Clockmaker's Silence</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Psychology • 2 parts • Free • Page: stories/the-clockmakers-silence-part-1.html)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1798472969100')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1798472969100')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1798472969100')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>7. The Price of a Quiet Ledger</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Money • 2 parts • Free • Page: stories/the-price-of-a-quiet-ledger-part-1.html)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1798476288965')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1798476288965')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1798476288965')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>8. The Final Aria at La Fenice</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Drama • 2 parts • Free • Page: stories/the-final-aria-at-la-fenice-part-1.html)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1798477550045')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1798477550045')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1798477550045')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>9. The Wall That Outlived the Storm</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Life Lesson • 2 parts • Free • Page: stories/the-wall-that-outlived-the-storm-part-1.html)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1798478956441')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1798478956441')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1798478956441')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>10. The Duke Who Fired His Own Eyebrows</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Funny • 2 parts • Free • Page: stories/the-duke-who-fired-his-own-eyebrows-part-1.html)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1798479487773')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1798479487773')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1798479487773')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>11. Every Map Led Back to Clara</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Romance • 3 parts • Free • Page: stories/every-map-led-back-to-clara-part-1.html)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1798480177281')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1798480177281')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1798480177281')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>12. The Chair Nobody Wanted</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Power • 2 parts • Free • Page: stories/the-chair-nobody-wanted-part-1.html)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1798482298327')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1798482298327')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1798482298327')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>13. The Empty Bench</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Psychology • 2 parts • Free • Page: stories/the-empty-bench-part-1.html)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1798483085504')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1798483085504')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1798483085504')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>14. The Sealed Letter</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Drama • 2 parts • Free • Page: stories/the-sealed-letter-part-1.html)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1798483624470')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1798483624470')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1798483624470')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>15. The Lighthouse Keeper's Ledger</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Life lesson • 3 parts • Free • Page: stories/the-lighthouse-keeper-s-ledger-part-1.html)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1798487412255')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1798487412255')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1798487412255')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>16. The Worst Proposal in Lyon</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Romance • 2 parts • Free • Page: stories/the-worst-proposal-in-lyon-part-1.html)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1798489728170')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1798489728170')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1798489728170')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>17. The Stone Mason of the Eastern Gate</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Life Lesson • 2 parts • Free • Page: stories/the-stone-mason-of-the-eastern-gate-part-1.html)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1798490271635')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1798490271635')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1798490271635')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>18. The Parrot Who Ruined a Funeral</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Funny • 2 parts • Free • Page: stories/the-parrot-who-ruined-a-funeral-part-1.html)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1798491047783')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1798491047783')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1798491047783')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>19. The Two Envelopes</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Money • 6 min • Free • Page: stories/the-two-envelopes.html)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1798491797686')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1798491797686')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1798491797686')">Delete</button>
-        </div>
-      </div><div class="studio-item">
-        <div>
-          <strong>20. The Gate That Closed on the Wolf</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (Power • 2 parts • Free • Page: stories/the-gate-that-closed-on-the-wolf-part-1.html)</span>
-        </div>
-        <div class="studio-actions">
-          <button class="btn-ghost btn-sm" onclick="editStory('story-1798492507323')">Edit</button>
-          <button class="btn-ghost btn-sm" onclick="toggleLock('story-1798492507323')">Make VIP Locked</button>
-          <button class="btn-red btn-sm" onclick="deleteStory('story-1798492507323')">Delete</button>
-        </div>
-      </div></div>
+      <div id="studioList"></div>
     </div>
   </section>
 </main>
@@ -1046,7 +542,7 @@ Callum picked up the bucket. This time, he didn't rush to the trough, and he did
   <div class="modal">
     <h2>Support Achieved Chapters</h2>
     <p id="tipDesc">If a story stayed with you, leave a tip to support future chapters.</p>
-    <div id="tipPresets" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-bottom:12px;"><button class="btn-ghost btn-sm">GHS 10</button><button class="btn-ghost btn-sm">GHS 20</button><button class="btn-ghost btn-sm">GHS 50</button></div>
+    <div id="tipPresets" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-bottom:12px;"></div>
     <label>Or enter a custom amount (<span id="tipCurrencyLabel">GHS</span>)</label>
     <input type="number" id="tipAmountInput" min="1" placeholder="e.g. 25">
     <label>Your Email Address (for Paystack receipt)</label>
@@ -1401,6 +897,7 @@ Callum picked up the bucket. This time, he didn't rush to the trough, and he did
 
   function renderStories() {
     renderGenreFilters();
+    renderInlineTipJar();
     const grid = document.getElementById("storiesGrid");
     grid.innerHTML = "";
 
@@ -1520,6 +1017,7 @@ Callum picked up the bucket. This time, he didn't rush to the trough, and he did
       tipMessage: document.getElementById("cfgTipMessage").value.trim() || "If a story stayed with you, leave a tip to support future chapters."
     };
     persistState();
+    renderInlineTipJar();
     alert("Settings saved! Remember to download updated index.html when ready to publish.");
   }
 
@@ -1623,6 +1121,83 @@ Callum picked up the bucket. This time, he didn't rush to the trough, and he did
     document.getElementById("storyBody").value = "";
   }
 
+  function updateInlineTipButtonLabel() {
+    const cfg = normalizeConfig(state.config);
+    const amt = Math.max(0, Number(document.getElementById("inlineTipAmount").value) || 0);
+    document.getElementById("inlineTipBtn").textContent = `Tip ${cfg.currency} ${amt}`;
+  }
+
+  function renderInlineTipJar() {
+    const cfg = normalizeConfig(state.config);
+    const desc = document.getElementById("inlineTipDesc");
+    const currLabel = document.getElementById("inlineTipCurrencyLabel");
+    const presetsBox = document.getElementById("inlineTipPresets");
+    const amountInput = document.getElementById("inlineTipAmount");
+
+    if (!desc || !presetsBox || !amountInput) return;
+
+    desc.textContent = cfg.tipMessage;
+    currLabel.textContent = cfg.currency;
+    presetsBox.innerHTML = "";
+
+    cfg.tipAmounts.forEach(amt => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn-ghost btn-sm";
+      btn.textContent = `${cfg.currency} ${amt}`;
+      btn.onclick = () => {
+        amountInput.value = amt;
+        updateInlineTipButtonLabel();
+      };
+      presetsBox.appendChild(btn);
+    });
+
+    if (!amountInput.value || Number(amountInput.value) <= 0) {
+      amountInput.value = cfg.tipAmounts[0] || 10;
+    }
+    amountInput.oninput = updateInlineTipButtonLabel;
+    updateInlineTipButtonLabel();
+  }
+
+  function startTipPaystackWith(email, amount, onSuccessMessage, statusTargetId) {
+    const cfg = normalizeConfig(state.config);
+    const statusEl = statusTargetId ? document.getElementById(statusTargetId) : null;
+
+    if (!email || !email.includes("@")) {
+      if (statusEl) statusEl.textContent = "Please enter a valid email address.";
+      alert("Please enter a valid email address.");
+      return;
+    }
+    if (!amount || amount < 1) {
+      if (statusEl) statusEl.textContent = "Please choose or enter a valid tip amount.";
+      alert("Please choose or enter a valid tip amount.");
+      return;
+    }
+    if (!cfg.paystackKey) {
+      if (statusEl) statusEl.textContent = "Add your Paystack Public Key inside Author Studio first.";
+      alert("Tip Jar is not activated yet. Add your Paystack Public Key inside Author Studio first.");
+      return;
+    }
+
+    const handler = PaystackPop.setup({
+      key: cfg.paystackKey,
+      email: email,
+      amount: Math.round(amount * 100),
+      currency: cfg.currency || "GHS",
+      ref: "TIP-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7).toUpperCase(),
+      callback: function(response) {
+        closeModal("tipModal");
+        const refText = response && response.reference ? ` (Ref: ${response.reference})` : "";
+        if (statusEl) statusEl.textContent = (onSuccessMessage || "Thank you for your tip!") + refText;
+        alert("Thank you for supporting Achieved Chapters! Your tip was received.");
+      },
+      onClose: function() {
+        if (statusEl) statusEl.textContent = "Tip cancelled.";
+      }
+    });
+    handler.openIframe();
+  }
+
   function openTipModal() {
     const cfg = normalizeConfig(state.config);
     document.getElementById("tipCurrencyLabel").textContent = cfg.currency;
@@ -1632,6 +1207,7 @@ Callum picked up the bucket. This time, he didn't rush to the trough, and he did
     presetsBox.innerHTML = "";
     cfg.tipAmounts.forEach(amt => {
       const btn = document.createElement("button");
+      btn.type = "button";
       btn.className = "btn-ghost btn-sm";
       btn.textContent = `${cfg.currency} ${amt}`;
       btn.onclick = () => {
@@ -1647,29 +1223,23 @@ Callum picked up the bucket. This time, he didn't rush to the trough, and he did
   function startTipPaystack() {
     const email = document.getElementById("tipEmail").value.trim();
     const amount = Number(document.getElementById("tipAmountInput").value);
-    if (!email || !email.includes("@")) {
-      alert("Please enter a valid email address.");
-      return;
-    }
-    if (!amount || amount < 1) {
-      alert("Please choose or enter a valid tip amount.");
-      return;
-    }
-    if (!state.config.paystackKey) {
-      alert("Tip Jar is not activated yet. Add your Paystack Public Key inside Author Studio first.");
-      return;
-    }
-    const handler = PaystackPop.setup({
-      key: state.config.paystackKey,
-      email: email,
-      amount: Math.round(amount * 100),
-      currency: state.config.currency || "GHS",
-      callback: function() {
-        closeModal("tipModal");
-        alert("Thank you for supporting Achieved Chapters! Your tip was received.");
-      }
-    });
-    handler.openIframe();
+    startTipPaystackWith(
+      email,
+      amount,
+      "Thank you for supporting Achieved Chapters!",
+      "inlineTipStatus"
+    );
+  }
+
+  function startInlineTipPaystack() {
+    const email = document.getElementById("inlineTipEmail").value.trim();
+    const amount = Number(document.getElementById("inlineTipAmount").value);
+    startTipPaystackWith(
+      email,
+      amount,
+      "Thank you for supporting Achieved Chapters!",
+      "inlineTipStatus"
+    );
   }
 
   function openVipModal() {
@@ -1710,6 +1280,12 @@ Callum picked up the bucket. This time, he didn't rush to the trough, and he did
     clone.querySelector("#readerView").classList.add("hidden");
     clone.querySelector("#studioView").classList.add("hidden");
     clone.querySelector("#ownerBtn").textContent = "Owner";
+    clone.querySelector("#storiesGrid").innerHTML = "";
+    clone.querySelector("#genreFilterBar").innerHTML = "";
+    clone.querySelector("#studioList").innerHTML = "";
+    clone.querySelector("#tipPresets").innerHTML = "";
+    clone.querySelector("#inlineTipPresets").innerHTML = "";
+    clone.querySelector("#inlineTipStatus").textContent = "";
     clone.querySelectorAll("iframe, link[id^='load-css-button.min.css']").forEach(el => el.remove());
 
     const fullHtml = "<!DOCTYPE html>\n" + clone.outerHTML;
@@ -1734,7 +1310,5 @@ Callum picked up the bucket. This time, he didn't rush to the trough, and he did
 
   renderStories();
 </script>
-
-
 
 </body></html>
