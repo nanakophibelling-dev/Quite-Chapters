@@ -2,8 +2,8 @@
 <html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="google-site-verification" content="QTVahgoPUfPe9EVI84JkVKHIKc9Sw5s6yHY5qewWLjM" />
-  <title>Achieved Chapters — Stories That Stay With You</title>
+  <meta name="google-site-verification" content="QTVahgoPUfPe9EVI84JkVKHIKc9Sw5s6yHY5qewWLjM">
+  <title>Quite Chapters — Stories That Stay With You</title>
   <meta name="description" content="Original historical fiction, parables, and character studies on power, psychology, money, and human nature—crafted for unhurried reading.">
   <script src="https://js.paystack.co/v1/inline.js"></script>
   <style>
@@ -435,7 +435,7 @@
 
     <footer class="author-info">
       <div class="author-kicker">Author</div>
-      <p class="author-statement">Written by Elijah — short historical fiction on leverage, human nature, and what money costs when nobody is watching.</p>
+      <p class="author-statement">Written by Elijah — short historical fiction and psychology essays on leverage, human nature, and what money costs when nobody is watching.</p>
       <p class="author-sub">Character studies and parables built for slow reading rather than loud feeds.</p>
       <div class="author-footer-row">
         <span><a href="mailto:nanakophibelling@gmail.com">nanakophibelling@gmail.com</a></span>
@@ -454,7 +454,7 @@
     </div>
     <article class="reader-box">
       <div class="meta">
-        <span id="readerCategory">Life lesson</span>
+        <span id="readerCategory">Life Lessons</span>
         <span id="readerTime">10 min read</span>
       </div>
       <h1 id="readerTitle" style="font-family:Georgia,serif; font-size:1.7rem; margin-bottom:18px;">The Wall That Outlived the Storm</h1>
@@ -587,11 +587,7 @@
     "paystackKey": "pk_live_e1334d81ae10142021e1e9d8dd6e06775103e6c3",
     "vipPrice": 35,
     "currency": "GHS",
-    "tipAmounts": [
-      10,
-      20,
-      50
-    ],
+    "tipAmounts": [10, 20, 50],
     "tipMessage": "If a story stayed with you, leave a tip to support future chapters."
   },
   "stories": [
@@ -608,7 +604,7 @@
     {
       "id": "story-1797963264267",
       "title": "The Locked Safe",
-      "category": "Moral Parable",
+      "category": "Moral Parables",
       "readTime": "2 parts",
       "locked": false,
       "url": "stories/the-locked-safe-part-1.html",
@@ -618,7 +614,7 @@
     {
       "id": "story-1797964969811",
       "title": "Two Tickets One Seat",
-      "category": "Moral parable",
+      "category": "Moral Parables",
       "readTime": "2 parts",
       "locked": false,
       "url": "stories/two-tickets-one-seat-part-1.html",
@@ -678,7 +674,7 @@
     {
       "id": "story-1798478956441",
       "title": "The Wall That Outlived the Storm",
-      "category": "Life Lesson",
+      "category": "Life Lessons",
       "readTime": "2 parts",
       "locked": false,
       "url": "stories/the-wall-that-outlived-the-storm-part-1.html",
@@ -738,7 +734,7 @@
     {
       "id": "story-1798487412255",
       "title": "The Lighthouse Keeper's Ledger",
-      "category": "Life lesson",
+      "category": "Life Lessons",
       "readTime": "3 parts",
       "locked": false,
       "url": "stories/the-lighthouse-keeper-s-ledger-part-1.html",
@@ -758,7 +754,7 @@
     {
       "id": "story-1798490271635",
       "title": "The Stone Mason of the Eastern Gate",
-      "category": "Life Lesson",
+      "category": "Life Lessons",
       "readTime": "2 parts",
       "locked": false,
       "url": "stories/the-stone-mason-of-the-eastern-gate-part-1.html",
@@ -794,6 +790,16 @@
       "url": "stories/the-gate-that-closed-on-the-wolf-part-1.html",
       "summary": "In 184 AD along the northern grain road, a single ruthless mercenary humiliates a hundred farmers and guards until an old scribe shows them that unity without a spine is only a larger feast.",
       "body": ""
+    },
+    {
+      "id": "story-1798670957044",
+      "title": "The Ghost at Level 98",
+      "category": "Psychology",
+      "readTime": "3 parts",
+      "locked": false,
+      "url": "stories/the-ghost-at-level-98-part-1.html",
+      "summary": "He still held the chair at level ninety-eight, unaware he had become a ghost of the mind that once earned it—while the quiet beginner at the bottom was already outgrowing the room. Time rarely announces the reversal of rank until the floor has already shifted beneath the proud.",
+      "body": ""
     }
   ]
 }
@@ -821,16 +827,31 @@
     };
   }
 
+  function normalizeCategory(cat) {
+    const raw = String(cat || "").trim();
+    const map = {
+      "moral parable": "Moral Parables",
+      "moral parables": "Moral Parables",
+      "life lesson": "Life Lessons",
+      "life lessons": "Life Lessons"
+    };
+    return map[raw.toLowerCase()] || raw || "Story";
+  }
+
   function loadState() {
     const fallback = JSON.parse(document.getElementById("app-data").textContent);
+    fallback.stories = (fallback.stories || []).map(s => ({ ...s, category: normalizeCategory(s.category) }));
     const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("quiet_chapters_state_v1");
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
-        return {
-          config: normalizeConfig(parsed.config),
-          stories: Array.isArray(parsed.stories) && parsed.stories.length ? parsed.stories : fallback.stories
-        };
+        if (Array.isArray(parsed.stories) && parsed.stories.length) {
+          const normalizedStories = parsed.stories.map(s => ({ ...s, category: normalizeCategory(s.category) }));
+          return {
+            config: normalizeConfig(parsed.config),
+            stories: normalizedStories
+          };
+        }
       } catch (e) {}
     }
     return {
@@ -848,21 +869,19 @@
   }
 
   function normalizeGenre(cat) {
-    return String(cat || "").trim().toLowerCase();
+    return normalizeCategory(cat).toLowerCase();
   }
 
   function renderGenreFilters() {
     const bar = document.getElementById("genreFilterBar");
-    const preferredOrder = ["Power", "Psychology", "Money", "Drama", "Life Lessons", "Funny", "Romance"];
+    const preferredOrder = ["Power", "Psychology", "Money", "Drama", "Life Lessons", "Moral Parables", "Funny", "Romance"];
     const foundMap = new Map();
 
     state.stories.forEach(s => {
-      const raw = String(s.category || "").trim();
-      if (!raw) return;
-      const key = raw.toLowerCase();
+      const label = normalizeCategory(s.category);
+      const key = label.toLowerCase();
       if (!foundMap.has(key)) {
-        const matchOrder = preferredOrder.find(p => p.toLowerCase() === key);
-        foundMap.set(key, matchOrder || raw);
+        foundMap.set(key, label);
       }
     });
 
@@ -909,12 +928,13 @@
     filtered.forEach(story => {
       const unlocked = !story.locked || isVipUnlocked();
       const isMultiPage = Boolean(story.url && String(story.url).trim());
+      const categoryLabel = normalizeCategory(story.category);
       const card = document.createElement("div");
       card.className = "card";
       card.innerHTML = `
         <div>
           <div class="meta">
-            <span>${escapeHtml(story.category)} &bull; ${escapeHtml(story.readTime)}</span>
+            <span>${escapeHtml(categoryLabel)} &bull; ${escapeHtml(story.readTime)}</span>
             <span>
               ${isMultiPage ? '<span class="badge badge-multi">Multi-Page</span>' : ''}
               <span class="badge ${story.locked ? "badge-locked" : "badge-free"}">
@@ -944,7 +964,7 @@
       window.location.href = story.url.trim();
       return;
     }
-    document.getElementById("readerCategory").textContent = story.category;
+    document.getElementById("readerCategory").textContent = normalizeCategory(story.category);
     document.getElementById("readerTime").textContent = story.readTime;
     document.getElementById("readerTitle").textContent = story.title;
     const paragraphs = story.body.split(/\n\s*\n/).map(p => `<p>${escapeHtml(p.trim())}</p>`).join("");
@@ -1032,7 +1052,7 @@
       div.innerHTML = `
         <div>
           <strong>${idx + 1}. ${escapeHtml(s.title)}</strong>
-          <span style="color:var(--muted); font-size:0.85rem;"> (${escapeHtml(s.category)} &bull; ${escapeHtml(s.readTime)} &bull; ${s.locked ? "VIP Locked" : "Free"}${pageTag})</span>
+          <span style="color:var(--muted); font-size:0.85rem;"> (${escapeHtml(normalizeCategory(s.category))} &bull; ${escapeHtml(s.readTime)} &bull; ${s.locked ? "VIP Locked" : "Free"}${pageTag})</span>
         </div>
         <div class="studio-actions">
           <button class="btn-ghost btn-sm" onclick="editStory('${s.id}')">Edit</button>
@@ -1047,7 +1067,7 @@
   function saveStory() {
     const id = document.getElementById("editStoryId").value;
     const title = document.getElementById("storyTitle").value.trim();
-    const category = document.getElementById("storyCategory").value.trim() || "Story";
+    const category = normalizeCategory(document.getElementById("storyCategory").value || "Story");
     const readTime = document.getElementById("storyTime").value.trim() || "5 min read";
     const locked = document.getElementById("storyLocked").value === "true";
     const url = document.getElementById("storyUrl").value.trim();
@@ -1084,7 +1104,7 @@
     document.getElementById("formHeading").textContent = "Edit Story";
     document.getElementById("editStoryId").value = s.id;
     document.getElementById("storyTitle").value = s.title;
-    document.getElementById("storyCategory").value = s.category;
+    document.getElementById("storyCategory").value = normalizeCategory(s.category);
     document.getElementById("storyTime").value = s.readTime;
     document.getElementById("storyLocked").value = String(s.locked);
     document.getElementById("storyUrl").value = s.url || "";
@@ -1264,6 +1284,7 @@
       email: email,
       amount: Math.round(state.config.vipPrice * 100),
       currency: state.config.currency,
+      ref: "VIP-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7).toUpperCase(),
       callback: function() {
         localStorage.setItem(VIP_KEY, "true");
         closeModal("vipModal");
