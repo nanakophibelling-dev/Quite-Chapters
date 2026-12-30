@@ -2,6 +2,7 @@
 <html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="QTVahgoPUfPe9EVI84JkVKHIKc9Sw5s6yHY5qewWLjM" />
   <title>Achieved Chapters — Stories That Stay With You</title>
   <meta name="description" content="Original historical fiction, parables, and character studies on power, psychology, money, and human nature—crafted for unhurried reading.">
   <script src="https://js.paystack.co/v1/inline.js"></script>
@@ -381,8 +382,8 @@
 <header>
   <div class="nav-wrap">
     <div class="brand" onclick="showHome()">
-      <span class="brand-mark">AC</span>
-      <span>Achieved <span class="sub">Chapters</span></span>
+      <span class="brand-mark">QC</span>
+      <span>Quite <span class="sub">Chapters</span></span>
     </div>
     <div class="nav-actions">
       <button class="btn-ghost btn-sm" onclick="showHome()">Stories</button>
@@ -396,7 +397,7 @@
 <main class="container">
   <section id="homeView" class="">
     <div class="hero">
-      <h1>Achieved Chapters</h1>
+      <h1>Quite Chapters</h1>
       <p>Historical stories of power, quiet leverage, human nature, and lasting lessons—crafted for unhurried reading, with multi-part serials in their own clean pages.</p>
     </div>
     <div class="filter-bar" id="genreFilterBar"></div>
@@ -406,7 +407,7 @@
       <div class="tip-jar-top">
         <div>
           <div class="author-kicker" style="margin-bottom:4px;">Tip Jar</div>
-          <h2>Support Achieved Chapters</h2>
+          <h2>Support Quite Chapters</h2>
           <p id="inlineTipDesc">If a story stayed with you, leave a tip to support future chapters.</p>
         </div>
         <button class="btn-ghost btn-sm" type="button" onclick="openTipModal()">Open Modal</button>
@@ -426,9 +427,9 @@
       <p class="tip-jar-status" id="inlineTipStatus" role="status" aria-live="polite"></p>
     </section>
 
-    <section class="editorial-note" aria-label="About Achieved Chapters Publishing">
+    <section class="editorial-note" aria-label="About Quite Chapters Publishing">
       <h2>What You Will Find Here</h2>
-      <p>Achieved Chapters publishes original long-form fiction, moral parables, and historical studies set across Europe and the Mediterranean—from 214 BC Alexandria and 114 AD Rome to 17th- and 18th-century trading ports. Each piece focuses on incentive structures, restraint, craft, and what happens when reputation is tested under pressure.</p>
+      <p>Quite Chapters publishes original long-form fiction, moral parables, and historical studies set across Europe and the Mediterranean—from 214 BC Alexandria and 114 AD Rome to 17th- and 18th-century trading ports. Each piece focuses on incentive structures, restraint, craft, and what happens when reputation is tested under pressure.</p>
       <p>Most chapters are free to read in full without an account. Longer stories can link to standalone multi-page chapters (Part I, Part II, etc.) inside <code>stories/</code> for clean, unhurried reading. Readers who want to support ongoing writing can leave an optional tip via Paystack or unlock selected VIP chapters.</p>
     </section>
 
@@ -540,7 +541,7 @@
 
 <div id="tipModal" class="modal-backdrop hidden">
   <div class="modal">
-    <h2>Support Achieved Chapters</h2>
+    <h2>Support Quite Chapters</h2>
     <p id="tipDesc">If a story stayed with you, leave a tip to support future chapters.</p>
     <div id="tipPresets" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-bottom:12px;"></div>
     <label>Or enter a custom amount (<span id="tipCurrencyLabel">GHS</span>)</label>
@@ -569,7 +570,7 @@
 <div id="vipModal" class="modal-backdrop hidden">
   <div class="modal">
     <h2>Unlock All VIP Stories</h2>
-    <p id="vipDesc">Get instant access to all locked stories on Achieved Chapters.</p>
+    <p id="vipDesc">Get instant access to all locked stories on Quite Chapters.</p>
     <label>Your Email Address (for receipt)</label>
     <input type="email" id="readerEmail" placeholder="you@example.com">
     <div style="display:flex; gap:8px; margin-top:14px;">
@@ -799,8 +800,8 @@
 </script>
 
 <script>
-  const STORAGE_KEY = "achieved_chapters_state_v1";
-  const VIP_KEY = "achieved_chapters_vip_unlocked";
+  const STORAGE_KEY = "quite_chapters_state_v1";
+  const VIP_KEY = "quite_chapters_vip_unlocked";
   let state = loadState();
   let isOwner = false;
   let activeGenre = "All";
@@ -1189,7 +1190,7 @@
         closeModal("tipModal");
         const refText = response && response.reference ? ` (Ref: ${response.reference})` : "";
         if (statusEl) statusEl.textContent = (onSuccessMessage || "Thank you for your tip!") + refText;
-        alert("Thank you for supporting Achieved Chapters! Your tip was received.");
+        alert("Thank you for supporting Quite Chapters! Your tip was received.");
       },
       onClose: function() {
         if (statusEl) statusEl.textContent = "Tip cancelled.";
@@ -1226,7 +1227,7 @@
     startTipPaystackWith(
       email,
       amount,
-      "Thank you for supporting Achieved Chapters!",
+      "Thank you for supporting Quite Chapters!",
       "inlineTipStatus"
     );
   }
@@ -1237,7 +1238,7 @@
     startTipPaystackWith(
       email,
       amount,
-      "Thank you for supporting Achieved Chapters!",
+      "Thank you for supporting Quite Chapters!",
       "inlineTipStatus"
     );
   }
