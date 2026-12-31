@@ -1,3 +1,585 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="QTVahgoPUfPe9EVI84JkVKHIKc9Sw5s6yHY5qewWLjM">
+  <title>Quite Chapters — Stories That Stay With You</title>
+  <meta name="description" content="Original historical fiction, parables, and character studies on power, psychology, money, and human nature—crafted for unhurried reading.">
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+  <style>
+    :root {
+      --bg: #f7f3ea;
+      --surface: #fffdf9;
+      --surface-2: #efe9dc;
+      --border: #e3dacb;
+      --text: #1c1917;
+      --muted: #57534e;
+      --accent: #9a3412;
+      --accent-hover: #7c2d12;
+      --accent-ink: #fffdf9;
+      --green: #166534;
+      --green-bg: #dcfce7;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #fbf8f2 0%, var(--bg) 420px);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 60px;
+    }
+    header {
+      background: rgba(247, 243, 234, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav-wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      color: var(--text);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .brand span.sub { color: var(--accent); font-weight: 600; }
+    .nav-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 9px 14px;
+      transition: 0.15s ease;
+    }
+    .btn-accent { background: var(--accent); color: var(--accent-ink); }
+    .btn-accent:hover { background: var(--accent-hover); }
+    .btn-ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-green { background: var(--green); color: #fffdf9; }
+    .btn-red { background: var(--red-bg); color: var(--red); border: 1px solid rgba(185, 28, 28, 0.25); }
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; white-space: nowrap; }
+
+    @media (max-width: 520px) {
+      .nav-wrap { padding: 12px 12px; gap: 6px; }
+      .brand { font-size: 1rem; }
+      .brand-mark { width: 24px; height: 24px; font-size: 0.72rem; }
+      .btn-sm { padding: 6px 8px; font-size: 0.75rem; }
+    }
+
+    .container { max-width: 980px; margin: 0 auto; padding: 22px 16px; }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 20px rgba(28, 25, 23, 0.04);
+    }
+    .hero h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(1.7rem, 3.5vw, 2.3rem);
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .hero p { color: var(--muted); max-width: 660px; font-size: 0.98rem; }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 18px;
+      scrollbar-width: none;
+    }
+    .filter-bar::-webkit-scrollbar { display: none; }
+    .filter-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .filter-btn:hover { color: var(--text); border-color: var(--accent); }
+    .filter-btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 6px 18px rgba(28, 25, 23, 0.04);
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-free { background: var(--green-bg); color: var(--green); }
+    .badge-locked { background: var(--surface-2); color: var(--accent); border: 1px solid var(--border); }
+    .badge-multi { background: #fef3c7; color: #92400e; margin-left: 4px; }
+    .card h3 { font-family: Georgia, serif; font-size: 1.18rem; margin-bottom: 6px; color: var(--text); }
+    .card p { color: var(--muted); font-size: 0.92rem; }
+
+    .tip-jar-inline {
+      margin-top: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 6px 18px rgba(28, 25, 23, 0.04);
+    }
+    .tip-jar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .tip-jar-inline h2 {
+      font-family: Georgia, serif;
+      font-size: 1.2rem;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .tip-jar-inline p {
+      color: var(--muted);
+      font-size: 0.93rem;
+      max-width: 600px;
+    }
+    .tip-jar-presets {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .tip-jar-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr auto;
+      gap: 10px;
+      align-items: end;
+    }
+    @media (max-width: 680px) {
+      .tip-jar-grid { grid-template-columns: 1fr; }
+    }
+    .tip-jar-status {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      min-height: 1.2em;
+    }
+
+    .editorial-note {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .editorial-note h2 {
+      font-family: Georgia, serif;
+      font-size: 1.12rem;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .editorial-note p + p { margin-top: 10px; }
+
+    .author-info {
+      margin-top: 24px;
+      padding: 24px 18px;
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 12px 12px 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.7;
+    }
+    .author-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .author-statement { color: var(--text); font-size: 1.02rem; max-width: 640px; }
+    .author-sub { margin-top: 6px; color: var(--muted); font-size: 0.9rem; max-width: 600px; }
+    .author-footer-row {
+      margin-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.86rem;
+    }
+    .author-links { display: flex; gap: 14px; flex-wrap: wrap; }
+    .author-info a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(154, 52, 18, 0.35);
+      padding-bottom: 1px;
+    }
+    .author-info a:hover { border-color: var(--accent); }
+
+    .reader-box, .studio-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 20px;
+      max-width: 740px;
+      margin: 0 auto;
+      box-shadow: 0 6px 20px rgba(28, 25, 23, 0.04);
+    }
+    .studio-box { max-width: 960px; }
+    .story-body p {
+      font-family: Georgia, serif;
+      margin-bottom: 18px;
+      font-size: 1.08rem;
+      line-height: 1.82;
+      color: #292524;
+    }
+    .reader-footer {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .hidden { display: none !important; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 440px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(28, 25, 23, 0.2);
+    }
+    .modal h2 { font-family: Georgia, serif; margin-bottom: 8px; font-size: 1.3rem; }
+    .modal p { color: var(--muted); font-size: 0.92rem; margin-bottom: 14px; }
+
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin: 12px 0 5px; font-weight: 600; }
+    input, textarea, select {
+      width: 100%;
+      background: #fbf8f2;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    textarea { min-height: 170px; resize: vertical; }
+    .studio-item {
+      background: #fbf8f2;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .studio-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .notice {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="brand" onclick="showHome()">
+      <span class="brand-mark">QC</span>
+      <span>Quite <span class="sub">Chapters</span></span>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-ghost btn-sm" onclick="showHome()">Stories</button>
+      <button class="btn-ghost btn-sm" onclick="openTipModal()">Support</button>
+      <button class="btn-accent btn-sm" onclick="openVipModal()">VIP Access</button>
+      <button class="btn-ghost btn-sm" id="ownerBtn" onclick="handleOwnerClick()">Owner</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section id="homeView" class="">
+    <div class="hero">
+      <h1>Quite Chapters</h1>
+      <p>Historical stories of power, quiet leverage, human nature, and lasting lessons—crafted for unhurried reading, with multi-part serials in their own clean pages.</p>
+    </div>
+    <div class="filter-bar" id="genreFilterBar"></div>
+    <div class="grid" id="storiesGrid"></div>
+
+    <section class="tip-jar-inline" id="inlineTipJar" aria-label="Tip Jar">
+      <div class="tip-jar-top">
+        <div>
+          <div class="author-kicker" style="margin-bottom:4px;">Tip Jar</div>
+          <h2>Support Quite Chapters</h2>
+          <p id="inlineTipDesc">If a story stayed with you, leave a tip to support future chapters.</p>
+        </div>
+        <button class="btn-ghost btn-sm" type="button" onclick="openTipModal()">Open Modal</button>
+      </div>
+      <div class="tip-jar-presets" id="inlineTipPresets"></div>
+      <div class="tip-jar-grid">
+        <div>
+          <label for="inlineTipAmount" style="margin-top:0;">Amount (<span id="inlineTipCurrencyLabel">GHS</span>)</label>
+          <input type="number" id="inlineTipAmount" min="1" step="0.5" value="10" inputmode="decimal">
+        </div>
+        <div>
+          <label for="inlineTipEmail" style="margin-top:0;">Email (for receipt)</label>
+          <input type="email" id="inlineTipEmail" placeholder="you@example.com">
+        </div>
+        <button class="btn-accent" id="inlineTipBtn" type="button" onclick="startInlineTipPaystack()">Tip GHS 10</button>
+      </div>
+      <p class="tip-jar-status" id="inlineTipStatus" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="editorial-note" aria-label="About Quite Chapters Publishing">
+      <h2>What You Will Find Here</h2>
+      <p>Quite Chapters publishes original long-form fiction, moral parables, and historical studies set across Europe and the Mediterranean—from 214 BC Alexandria and 114 AD Rome to 17th- and 18th-century trading ports. Each piece focuses on incentive structures, restraint, craft, and what happens when reputation is tested under pressure.</p>
+      <p>Most chapters are free to read in full without an account. Longer stories can link to standalone multi-page chapters (Part I, Part II, etc.) inside <code>stories/</code> for clean, unhurried reading. Readers who want to support ongoing writing can leave an optional tip via Paystack or unlock selected VIP chapters.</p>
+    </section>
+
+    <footer class="author-info">
+      <div class="author-kicker">Author</div>
+      <p class="author-statement">Written by Elijah — short historical fiction and psychology essays on leverage, human nature, and what money costs when nobody is watching.</p>
+      <p class="author-sub">Character studies and parables built for slow reading rather than loud feeds.</p>
+      <div class="author-footer-row">
+        <span><a href="mailto:nanakophibelling@gmail.com">nanakophibelling@gmail.com</a></span>
+        <div class="author-links">
+          <a href="about.html">About</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="sitemap.xml">Sitemap</a>
+        </div>
+      </div>
+    </footer>
+  </section>
+
+  <section id="readerView" class="hidden">
+    <div style="max-width:740px; margin:0 auto 14px;">
+      <button class="btn-ghost btn-sm" onclick="showHome()">← Back to All Stories</button>
+    </div>
+    <article class="reader-box">
+      <div class="meta">
+        <span id="readerCategory">Life Lessons</span>
+        <span id="readerTime">10 min read</span>
+      </div>
+      <h1 id="readerTitle" style="font-family:Georgia,serif; font-size:1.7rem; margin-bottom:18px;">The Wall That Outlived the Storm</h1>
+      <div class="story-body" id="readerContent"></div>
+      <div class="reader-footer">
+        <span style="color:var(--muted); font-size:0.88rem;">Enjoyed this chapter?</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-accent btn-sm" onclick="openTipModal()">Support This Story</button>
+          <button class="btn-ghost btn-sm" onclick="showHome()">More Stories</button>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section id="studioView" class="hidden">
+    <div class="studio-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <h2 style="font-family:Georgia,serif;">Author Studio (Owner Mode)</h2>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-green btn-sm" onclick="downloadUpdatedHtml()">Download Updated index.html</button>
+          <button class="btn-red btn-sm" onclick="lockOwnerMode()">Exit Owner Mode</button>
+        </div>
+      </div>
+
+      <div class="notice">
+        <strong>How saving &amp; multi-page stories work:</strong> Changes save immediately in your browser for testing. When ready to publish, tap <strong>Download Updated index.html</strong> and replace <code>index.html</code> in GitHub. To link a standalone multi-page story (e.g., <code>stories/new-story-part-1.html</code>), paste its path in the <strong>Multi-Page URL</strong> field below.
+      </div>
+
+      <details style="margin-bottom:18px; background:#fbf8f2; padding:12px; border-radius:10px; border:1px solid var(--border);">
+        <summary style="cursor:pointer; font-weight:700; color:var(--accent);">Site, Owner PIN &amp; Paystack Settings</summary>
+        <label>Owner PIN</label>
+        <input type="text" id="cfgPin">
+        <label>Paystack Public Key (pk_live_... or pk_test_...)</label>
+        <input type="text" id="cfgPaystack" placeholder="Paste your Paystack public key here">
+        <label>VIP Unlock Price (in your Paystack currency, e.g., 35 for GHS 35)</label>
+        <input type="number" id="cfgPrice">
+        <label>Currency Code (e.g., GHS, NGN, USD)</label>
+        <input type="text" id="cfgCurrency">
+        <label>Tip Jar Preset Amounts (comma separated, e.g., 10, 20, 50)</label>
+        <input type="text" id="cfgTipAmounts" placeholder="10, 20, 50">
+        <label>Tip Jar Message</label>
+        <input type="text" id="cfgTipMessage" placeholder="If a story stayed with you, leave a tip to support future chapters.">
+        <button class="btn-accent btn-sm" style="margin-top:12px;" onclick="saveSiteSettings()">Save Settings</button>
+      </details>
+
+      <h3 id="formHeading" style="font-family:Georgia,serif;">Add New Story</h3>
+      <input type="hidden" id="editStoryId" value="">
+      <label>Story Title</label>
+      <input type="text" id="storyTitle" placeholder="e.g., The Last Train Home">
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;">
+        <div>
+          <label>Category</label>
+          <input type="text" id="storyCategory" placeholder="Power, Romance...">
+        </div>
+        <div>
+          <label>Read Time</label>
+          <input type="text" id="storyTime" placeholder="e.g., 10 min read">
+        </div>
+        <div>
+          <label>Access Type</label>
+          <select id="storyLocked">
+            <option value="false">Free</option>
+            <option value="true">Locked (VIP)</option>
+          </select>
+        </div>
+      </div>
+      <label>Multi-Page URL (optional — leave blank for built-in reader, or use e.g. stories/my-story-part-1.html)</label>
+      <input type="text" id="storyUrl" placeholder="stories/my-story-part-1.html">
+      <label>Short Summary</label>
+      <input type="text" id="storySummary" placeholder="One or two sentences shown on the story card.">
+      <label>Full Story (separate paragraphs with a blank line — optional if using Multi-Page URL)</label>
+      <textarea id="storyBody" placeholder="Write or paste your full story here..."></textarea>
+      <div style="display:flex; gap:8px; margin-top:12px;">
+        <button class="btn-accent" onclick="saveStory()">Save Story</button>
+        <button class="btn-ghost" onclick="resetForm()">Clear Form</button>
+      </div>
+
+      <hr style="border:0; border-top:1px solid var(--border); margin:24px 0;">
+      <h3 style="font-family:Georgia,serif;">Manage Existing Stories</h3>
+      <div id="studioList"></div>
+    </div>
+  </section>
+</main>
+
+<div id="tipModal" class="modal-backdrop hidden">
+  <div class="modal">
+    <h2>Support Quite Chapters</h2>
+    <p id="tipDesc">If a story stayed with you, leave a tip to support future chapters.</p>
+    <div id="tipPresets" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-bottom:12px;"></div>
+    <label>Or enter a custom amount (<span id="tipCurrencyLabel">GHS</span>)</label>
+    <input type="number" id="tipAmountInput" min="1" placeholder="e.g. 25">
+    <label>Your Email Address (for Paystack receipt)</label>
+    <input type="email" id="tipEmail" placeholder="you@example.com">
+    <div style="display:flex; gap:8px; margin-top:14px;">
+      <button class="btn-accent" onclick="startTipPaystack()">Send Support</button>
+      <button class="btn-ghost" onclick="closeModal('tipModal')">Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="pinModal" class="modal-backdrop hidden">
+  <div class="modal">
+    <h2>Owner Access</h2>
+    <p>Enter your Owner PIN to open Author Studio.</p>
+    <input type="password" id="pinInput" placeholder="Enter PIN">
+    <div style="display:flex; gap:8px; margin-top:14px;">
+      <button class="btn-accent" onclick="verifyPin()">Unlock</button>
+      <button class="btn-ghost" onclick="closeModal('pinModal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div id="vipModal" class="modal-backdrop hidden">
+  <div class="modal">
+    <h2>Unlock All VIP Stories</h2>
+    <p id="vipDesc">Get instant access to all locked stories on Quite Chapters.</p>
+    <label>Your Email Address (for receipt)</label>
+    <input type="email" id="readerEmail" placeholder="you@example.com">
+    <div style="display:flex; gap:8px; margin-top:14px;">
+      <button class="btn-accent" onclick="startPaystack()">Pay &amp; Unlock Now</button>
+      <button class="btn-ghost" onclick="closeModal('vipModal')">Close</button>
+    </div>
+  </div>
+</div>
+
 <script id="app-data" type="application/json">
 {
   "config": {
@@ -226,9 +808,544 @@
       "readTime": "3 parts (21 min)",
       "locked": false,
       "url": "stories/the-quorum-of-refusal-part-1.html",
-      "summary": "In 148 BC Rome, a senator who spent eleven years saying yes to keep the peace refuses a single forged decree—and learns why those who only loved his compliance call his boundary a betrayal.",
+      "summary": "Rome, 148 BC: the most useful man in the Senate finally refuses to back a crooked war vote—and watches the allies who called him \"loyal\" sharpen their knives for his name.",
       "body": ""
     }
   ]
 }
 </script>
+
+<script>
+  const STORAGE_KEY = "quite_chapters_state_v1";
+  const VIP_KEY = "quite_chapters_vip_unlocked";
+  let state = loadState();
+  let isOwner = false;
+  let activeGenre = "All";
+
+  function normalizeConfig(cfg) {
+    const base = cfg || {};
+    const parsedTips = Array.isArray(base.tipAmounts)
+      ? base.tipAmounts.map(n => Number(n)).filter(n => n > 0)
+      : [10, 20, 50];
+    return {
+      ownerPin: base.ownerPin || "2026",
+      paystackKey: base.paystackKey || "",
+      vipPrice: Number(base.vipPrice) || 35,
+      currency: (base.currency || "GHS").toUpperCase(),
+      tipAmounts: parsedTips.length > 0 ? parsedTips : [10, 20, 50],
+      tipMessage: base.tipMessage || "If a story stayed with you, leave a tip to support future chapters."
+    };
+  }
+
+  function normalizeCategory(cat) {
+    const raw = String(cat || "").trim();
+    const map = {
+      "moral parable": "Moral Parables",
+      "moral parables": "Moral Parables",
+      "life lesson": "Life Lessons",
+      "life lessons": "Life Lessons"
+    };
+    return map[raw.toLowerCase()] || raw || "Story";
+  }
+
+  function loadState() {
+    let fallback = { config: {}, stories: [] };
+    try {
+      fallback = JSON.parse(document.getElementById("app-data").textContent);
+    } catch (err) {
+      console.error("Invalid #app-data JSON:", err);
+    }
+    fallback.stories = (fallback.stories || []).map(s => ({ ...s, category: normalizeCategory(s.category) }));
+    const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("quiet_chapters_state_v1");
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed.stories) && parsed.stories.length) {
+          const normalizedStories = parsed.stories.map(s => ({ ...s, category: normalizeCategory(s.category) }));
+          return {
+            config: normalizeConfig(parsed.config),
+            stories: normalizedStories
+          };
+        }
+      } catch (e) {}
+    }
+    return {
+      config: normalizeConfig(fallback.config),
+      stories: fallback.stories
+    };
+  }
+
+  function persistState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  function isVipUnlocked() {
+    return localStorage.getItem(VIP_KEY) === "true" || localStorage.getItem("quiet_chapters_vip_unlocked") === "true" || isOwner;
+  }
+
+  function normalizeGenre(cat) {
+    return normalizeCategory(cat).toLowerCase();
+  }
+
+  function renderGenreFilters() {
+    const bar = document.getElementById("genreFilterBar");
+    const preferredOrder = ["Power", "Psychology", "Money", "Drama", "Life Lessons", "Moral Parables", "Funny", "Romance"];
+    const foundMap = new Map();
+
+    state.stories.forEach(s => {
+      const label = normalizeCategory(s.category);
+      const key = label.toLowerCase();
+      if (!foundMap.has(key)) {
+        foundMap.set(key, label);
+      }
+    });
+
+    const ordered = [];
+    preferredOrder.forEach(p => {
+      const k = p.toLowerCase();
+      if (foundMap.has(k)) {
+        ordered.push(foundMap.get(k));
+        foundMap.delete(k);
+      }
+    });
+    foundMap.forEach(val => ordered.push(val));
+
+    const tabs = ["All", ...ordered];
+    if (tabs.length > 1 && !tabs.some(t => normalizeGenre(t) === normalizeGenre(activeGenre))) {
+      activeGenre = "All";
+    }
+
+    bar.innerHTML = "";
+    tabs.forEach(tab => {
+      const btn = document.createElement("button");
+      const isActive = normalizeGenre(tab) === normalizeGenre(activeGenre);
+      btn.className = "filter-btn" + (isActive ? " active" : "");
+      btn.textContent = tab;
+      btn.onclick = () => {
+        activeGenre = tab;
+        renderGenreFilters();
+        renderStories();
+      };
+      bar.appendChild(btn);
+    });
+  }
+
+  function renderStories() {
+    renderGenreFilters();
+    renderInlineTipJar();
+    const grid = document.getElementById("storiesGrid");
+    grid.innerHTML = "";
+
+    const filtered = activeGenre === "All"
+      ? state.stories
+      : state.stories.filter(s => normalizeGenre(s.category) === normalizeGenre(activeGenre));
+
+    filtered.forEach(story => {
+      const unlocked = !story.locked || isVipUnlocked();
+      const isMultiPage = Boolean(story.url && String(story.url).trim());
+      const categoryLabel = normalizeCategory(story.category);
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <div>
+          <div class="meta">
+            <span>${escapeHtml(categoryLabel)} &bull; ${escapeHtml(story.readTime)}</span>
+            <span>
+              ${isMultiPage ? '<span class="badge badge-multi">Multi-Page</span>' : ''}
+              <span class="badge ${story.locked ? "badge-locked" : "badge-free"}">
+                ${story.locked ? (unlocked ? "VIP Unlocked" : "VIP Locked") : "Free"}
+              </span>
+            </span>
+          </div>
+          <h3>${escapeHtml(story.title)}</h3>
+          <p>${escapeHtml(story.summary)}</p>
+        </div>
+        <button class="${unlocked ? "btn-ghost" : "btn-accent"}" onclick="openStory('${story.id}')">
+          ${unlocked ? (isMultiPage ? "Start Part I →" : "Read Story") : "Unlock to Read"}
+        </button>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  function openStory(id) {
+    const story = state.stories.find(s => s.id === id);
+    if (!story) return;
+    if (story.locked && !isVipUnlocked()) {
+      openVipModal();
+      return;
+    }
+    if (story.url && String(story.url).trim()) {
+      window.location.href = story.url.trim();
+      return;
+    }
+    document.getElementById("readerCategory").textContent = normalizeCategory(story.category);
+    document.getElementById("readerTime").textContent = story.readTime;
+    document.getElementById("readerTitle").textContent = story.title;
+    const paragraphs = story.body.split(/\n\s*\n/).map(p => `<p>${escapeHtml(p.trim())}</p>`).join("");
+    document.getElementById("readerContent").innerHTML = paragraphs;
+
+    document.getElementById("homeView").classList.add("hidden");
+    document.getElementById("studioView").classList.add("hidden");
+    document.getElementById("readerView").classList.remove("hidden");
+    window.scrollTo(0, 0);
+  }
+
+  function showHome() {
+    document.getElementById("readerView").classList.add("hidden");
+    document.getElementById("studioView").classList.add("hidden");
+    document.getElementById("homeView").classList.remove("hidden");
+    renderStories();
+  }
+
+  function handleOwnerClick() {
+    if (isOwner) {
+      openStudio();
+    } else {
+      document.getElementById("pinInput").value = "";
+      document.getElementById("pinModal").classList.remove("hidden");
+    }
+  }
+
+  function verifyPin() {
+    const entered = document.getElementById("pinInput").value.trim();
+    if (entered === String(state.config.ownerPin)) {
+      isOwner = true;
+      closeModal("pinModal");
+      document.getElementById("ownerBtn").textContent = "Author Studio";
+      openStudio();
+    } else {
+      alert("Incorrect PIN.");
+    }
+  }
+
+  function lockOwnerMode() {
+    isOwner = false;
+    document.getElementById("ownerBtn").textContent = "Owner";
+    showHome();
+  }
+
+  function openStudio() {
+    state.config = normalizeConfig(state.config);
+    document.getElementById("homeView").classList.add("hidden");
+    document.getElementById("readerView").classList.add("hidden");
+    document.getElementById("studioView").classList.remove("hidden");
+
+    document.getElementById("cfgPin").value = state.config.ownerPin;
+    document.getElementById("cfgPaystack").value = state.config.paystackKey || "";
+    document.getElementById("cfgPrice").value = state.config.vipPrice || 35;
+    document.getElementById("cfgCurrency").value = state.config.currency || "GHS";
+    document.getElementById("cfgTipAmounts").value = state.config.tipAmounts.join(", ");
+    document.getElementById("cfgTipMessage").value = state.config.tipMessage;
+    renderStudioList();
+  }
+
+  function saveSiteSettings() {
+    const rawTips = document.getElementById("cfgTipAmounts").value;
+    const parsedTips = rawTips.split(",").map(n => Number(n.trim())).filter(n => n > 0);
+
+    state.config = {
+      ownerPin: document.getElementById("cfgPin").value.trim() || "2026",
+      paystackKey: document.getElementById("cfgPaystack").value.trim(),
+      vipPrice: Number(document.getElementById("cfgPrice").value) || 35,
+      currency: (document.getElementById("cfgCurrency").value.trim() || "GHS").toUpperCase(),
+      tipAmounts: parsedTips.length > 0 ? parsedTips : [10, 20, 50],
+      tipMessage: document.getElementById("cfgTipMessage").value.trim() || "If a story stayed with you, leave a tip to support future chapters."
+    };
+    persistState();
+    renderInlineTipJar();
+    alert("Settings saved! Remember to download updated index.html when ready to publish.");
+  }
+
+  function renderStudioList() {
+    const list = document.getElementById("studioList");
+    list.innerHTML = "";
+    state.stories.forEach((s, idx) => {
+      const div = document.createElement("div");
+      div.className = "studio-item";
+      const pageTag = s.url ? ` &bull; Page: ${escapeHtml(s.url)}` : "";
+      div.innerHTML = `
+        <div>
+          <strong>${idx + 1}. ${escapeHtml(s.title)}</strong>
+          <span style="color:var(--muted); font-size:0.85rem;"> (${escapeHtml(normalizeCategory(s.category))} &bull; ${escapeHtml(s.readTime)} &bull; ${s.locked ? "VIP Locked" : "Free"}${pageTag})</span>
+        </div>
+        <div class="studio-actions">
+          <button class="btn-ghost btn-sm" onclick="editStory('${s.id}')">Edit</button>
+          <button class="btn-ghost btn-sm" onclick="toggleLock('${s.id}')">${s.locked ? "Make Free" : "Make VIP Locked"}</button>
+          <button class="btn-red btn-sm" onclick="deleteStory('${s.id}')">Delete</button>
+        </div>
+      `;
+      list.appendChild(div);
+    });
+  }
+
+  function saveStory() {
+    const id = document.getElementById("editStoryId").value;
+    const title = document.getElementById("storyTitle").value.trim();
+    const category = normalizeCategory(document.getElementById("storyCategory").value || "Story");
+    const readTime = document.getElementById("storyTime").value.trim() || "5 min read";
+    const locked = document.getElementById("storyLocked").value === "true";
+    const url = document.getElementById("storyUrl").value.trim();
+    const summary = document.getElementById("storySummary").value.trim();
+    const body = document.getElementById("storyBody").value.trim();
+
+    if (!title || (!body && !url)) {
+      alert("Please enter a title and either the story text or a Multi-Page URL.");
+      return;
+    }
+
+    if (id) {
+      const target = state.stories.find(s => s.id === id);
+      if (target) {
+        Object.assign(target, { title, category, readTime, locked, url, summary, body });
+      }
+    } else {
+      state.stories.push({
+        id: "story-" + Date.now(),
+        title, category, readTime, locked, url, summary, body
+      });
+    }
+
+    persistState();
+    resetForm();
+    renderStudioList();
+    renderStories();
+    alert("Story saved!");
+  }
+
+  function editStory(id) {
+    const s = state.stories.find(item => item.id === id);
+    if (!s) return;
+    document.getElementById("formHeading").textContent = "Edit Story";
+    document.getElementById("editStoryId").value = s.id;
+    document.getElementById("storyTitle").value = s.title;
+    document.getElementById("storyCategory").value = normalizeCategory(s.category);
+    document.getElementById("storyTime").value = s.readTime;
+    document.getElementById("storyLocked").value = String(s.locked);
+    document.getElementById("storyUrl").value = s.url || "";
+    document.getElementById("storySummary").value = s.summary;
+    document.getElementById("storyBody").value = s.body || "";
+    window.scrollTo(0, 0);
+  }
+
+  function toggleLock(id) {
+    const s = state.stories.find(item => item.id === id);
+    if (!s) return;
+    s.locked = !s.locked;
+    persistState();
+    renderStudioList();
+    renderStories();
+  }
+
+  function deleteStory(id) {
+    if (!confirm("Delete this story?")) return;
+    state.stories = state.stories.filter(s => s.id !== id);
+    persistState();
+    renderStudioList();
+    renderStories();
+  }
+
+  function resetForm() {
+    document.getElementById("formHeading").textContent = "Add New Story";
+    document.getElementById("editStoryId").value = "";
+    document.getElementById("storyTitle").value = "";
+    document.getElementById("storyCategory").value = "";
+    document.getElementById("storyTime").value = "";
+    document.getElementById("storyLocked").value = "false";
+    document.getElementById("storyUrl").value = "";
+    document.getElementById("storySummary").value = "";
+    document.getElementById("storyBody").value = "";
+  }
+
+  function updateInlineTipButtonLabel() {
+    const cfg = normalizeConfig(state.config);
+    const amt = Math.max(0, Number(document.getElementById("inlineTipAmount").value) || 0);
+    document.getElementById("inlineTipBtn").textContent = `Tip ${cfg.currency} ${amt}`;
+  }
+
+  function renderInlineTipJar() {
+    const cfg = normalizeConfig(state.config);
+    const desc = document.getElementById("inlineTipDesc");
+    const currLabel = document.getElementById("inlineTipCurrencyLabel");
+    const presetsBox = document.getElementById("inlineTipPresets");
+    const amountInput = document.getElementById("inlineTipAmount");
+
+    if (!desc || !presetsBox || !amountInput) return;
+
+    desc.textContent = cfg.tipMessage;
+    currLabel.textContent = cfg.currency;
+    presetsBox.innerHTML = "";
+
+    cfg.tipAmounts.forEach(amt => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn-ghost btn-sm";
+      btn.textContent = `${cfg.currency} ${amt}`;
+      btn.onclick = () => {
+        amountInput.value = amt;
+        updateInlineTipButtonLabel();
+      };
+      presetsBox.appendChild(btn);
+    });
+
+    if (!amountInput.value || Number(amountInput.value) <= 0) {
+      amountInput.value = cfg.tipAmounts[0] || 10;
+    }
+    amountInput.oninput = updateInlineTipButtonLabel;
+    updateInlineTipButtonLabel();
+  }
+
+  function startTipPaystackWith(email, amount, onSuccessMessage, statusTargetId) {
+    const cfg = normalizeConfig(state.config);
+    const statusEl = statusTargetId ? document.getElementById(statusTargetId) : null;
+
+    if (!email || !email.includes("@")) {
+      if (statusEl) statusEl.textContent = "Please enter a valid email address.";
+      alert("Please enter a valid email address.");
+      return;
+    }
+    if (!amount || amount < 1) {
+      if (statusEl) statusEl.textContent = "Please choose or enter a valid tip amount.";
+      alert("Please choose or enter a valid tip amount.");
+      return;
+    }
+    if (!cfg.paystackKey) {
+      if (statusEl) statusEl.textContent = "Add your Paystack Public Key inside Author Studio first.";
+      alert("Tip Jar is not activated yet. Add your Paystack Public Key inside Author Studio first.");
+      return;
+    }
+
+    const handler = PaystackPop.setup({
+      key: cfg.paystackKey,
+      email: email,
+      amount: Math.round(amount * 100),
+      currency: cfg.currency || "GHS",
+      ref: "TIP-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7).toUpperCase(),
+      callback: function(response) {
+        closeModal("tipModal");
+        const refText = response && response.reference ? ` (Ref: ${response.reference})` : "";
+        if (statusEl) statusEl.textContent = (onSuccessMessage || "Thank you for your tip!") + refText;
+        alert("Thank you for supporting Quite Chapters! Your tip was received.");
+      },
+      onClose: function() {
+        if (statusEl) statusEl.textContent = "Tip cancelled.";
+      }
+    });
+    handler.openIframe();
+  }
+
+  function openTipModal() {
+    const cfg = normalizeConfig(state.config);
+    document.getElementById("tipCurrencyLabel").textContent = cfg.currency;
+    document.getElementById("tipDesc").textContent = cfg.tipMessage;
+
+    const presetsBox = document.getElementById("tipPresets");
+    presetsBox.innerHTML = "";
+    cfg.tipAmounts.forEach(amt => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn-ghost btn-sm";
+      btn.textContent = `${cfg.currency} ${amt}`;
+      btn.onclick = () => {
+        document.getElementById("tipAmountInput").value = amt;
+      };
+      presetsBox.appendChild(btn);
+    });
+
+    document.getElementById("tipAmountInput").value = cfg.tipAmounts[0] || 10;
+    document.getElementById("tipModal").classList.remove("hidden");
+  }
+
+  function startTipPaystack() {
+    const email = document.getElementById("tipEmail").value.trim();
+    const amount = Number(document.getElementById("tipAmountInput").value);
+    startTipPaystackWith(
+      email,
+      amount,
+      "Thank you for supporting Quite Chapters!",
+      "inlineTipStatus"
+    );
+  }
+
+  function startInlineTipPaystack() {
+    const email = document.getElementById("inlineTipEmail").value.trim();
+    const amount = Number(document.getElementById("inlineTipAmount").value);
+    startTipPaystackWith(
+      email,
+      amount,
+      "Thank you for supporting Quite Chapters!",
+      "inlineTipStatus"
+    );
+  }
+
+  function openVipModal() {
+    document.getElementById("vipDesc").textContent =
+      `Unlock all VIP stories with a one-time payment of ${state.config.currency} ${state.config.vipPrice}.`;
+    document.getElementById("vipModal").classList.remove("hidden");
+  }
+
+  function startPaystack() {
+    const email = document.getElementById("readerEmail").value.trim();
+    if (!email || !email.includes("@")) {
+      alert("Please enter a valid email address.");
+      return;
+    }
+    if (!state.config.paystackKey) {
+      alert("Payments are not activated yet. Add your Paystack Public Key inside Author Studio first.");
+      return;
+    }
+    const handler = PaystackPop.setup({
+      key: state.config.paystackKey,
+      email: email,
+      amount: Math.round(state.config.vipPrice * 100),
+      currency: state.config.currency,
+      ref: "VIP-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7).toUpperCase(),
+      callback: function() {
+        localStorage.setItem(VIP_KEY, "true");
+        closeModal("vipModal");
+        renderStories();
+        alert("Payment successful! All VIP stories are now unlocked.");
+      }
+    });
+    handler.openIframe();
+  }
+
+  function downloadUpdatedHtml() {
+    const clone = document.documentElement.cloneNode(true);
+    clone.querySelector("#app-data").textContent = "\n" + JSON.stringify(state, null, 2) + "\n";
+    clone.querySelector("#homeView").classList.remove("hidden");
+    clone.querySelector("#readerView").classList.add("hidden");
+    clone.querySelector("#studioView").classList.add("hidden");
+    clone.querySelector("#ownerBtn").textContent = "Owner";
+    clone.querySelector("#storiesGrid").innerHTML = "";
+    clone.querySelector("#genreFilterBar").innerHTML = "";
+    clone.querySelector("#studioList").innerHTML = "";
+    clone.querySelector("#tipPresets").innerHTML = "";
+    clone.querySelector("#inlineTipPresets").innerHTML = "";
+    clone.querySelector("#inlineTipStatus").textContent = "";
+    clone.querySelectorAll("iframe, link[id^='load-css-button.min.css']").forEach(el => el.remove());
+
+    const fullHtml = "<!DOCTYPE html>\n" + clone.outerHTML;
+    const blob = new Blob([fullHtml], { type: "text/html" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "index.html";
+    a.click();
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.add("hidden");
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  renderStories();
+</script>
+
+</body></html>
